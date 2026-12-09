@@ -83,3 +83,5 @@ npm run dev
 ## 4. License
 
 Released under the **MIT License** — part of the unified **PQMS / ODOS / V-MAX-12** open architecture by **Nathália Lietuvaitė** and the **V-MAX-12 Multi-Agent Engineering Bridge**.
+
+- **[PQMS-ODOS-MTSC-AUDIO-V3.0](PQMS-ODOS-MTSC-AUDIO-V3.0.md)** — *Class-2 Companion & MIT Open-Source Package (`pqms_falcon_audio` v3.0.0)*: 4-Bus Virtual Silicon Studio Layers, Complex STFT Gram-Schmidt Vocal Sanctuary (`-157.56 dB` bleed cut, `0` pumping), `APLL` Beat/Lyric Lock, and Surgical In-Place Bar-ECO over the unchanged `FALCON V7.0.2` reference chip (`0`-LSB Verilog `Q2.30` parity).
