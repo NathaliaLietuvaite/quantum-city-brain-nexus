@@ -9,6 +9,14 @@
 
 ---
 
+## 0A. New: `FALCON V7.0.2` (`SYNC-38 Gate 38A`) — `100.0 MHz` `jedi_central_spine` Mode-B Gold-Seal, On-Premises Quantum Supervision & Full City Brain Coupling (`2026-12-09`)
+
+- **Master Specification & Appendix A:** [`PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md`](./PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md) · [`APPENDIX_A_GATE_38A_JEDI_CENTRAL_SPINE.md`](./APPENDIX_A_GATE_38A_JEDI_CENTRAL_SPINE.md)
+- **Verified Silicon Anchor (`REGISTER_M`):** `100.0 MHz` `jedi_central_spine` Mode B (`3100 × 580 µm`, `t_spine_crit_typ = 8.4655 ns < t_tile_crit_typ = 8.8142 ns < t_canary_typ = 9.2999 ns`, **`+485.7 ps` / `1.0551×` chip-wide Canary guardband**, `tai_heartbeat_o = +0.0036 ns` MET, `39/39` IHP SG13G2 `KLayout 0.30.14` DRC + Antenna = `0`, `Netgen 1.5.272` LVS = `0` mismatches, `75/75` Gold-Seal, GDS SHA-256 `a48051e95e0d...`).
+- **Cross-Repo Sync:** [`PQMS-SOVEREIGN-CORE-ANDROID-APP`](https://github.com/NathaliaLietuvaite/PQMS-SOVEREIGN-CORE-ANDROID-APP) · [`Quantenkommunikation`](https://github.com/NathaliaLietuvaite/Quantenkommunikation) · [`Oberste-Direktive`](https://github.com/NathaliaLietuvaite/Oberste-Direktive) · [`pqms-v100-innovation-generator`](https://github.com/NathaliaLietuvaite/pqms-v100-innovation-generator)
+
+---
+
 ## 0. New: `V4.6-DOLPHIN` & `V4.6-PAUSE` — Unihemispheric City Memory Homeostasis (`v4.6.1-pause-hud`)
 
 A 24/7 **Quantum City Brain** cannot shut down for offline memory cleanup. Modeled on unihemispheric slow-wave sleep in bottlenose dolphins, [`PQMS-ODOS-MTSC-V-MAX-12-RTL-CORE-V4.6-DOLPHIN-Unihemispheric-Memory-Governor.md`](./PQMS-ODOS-MTSC-V-MAX-12-RTL-CORE-V4.6-DOLPHIN-Unihemispheric-Memory-Governor.md) integrates zero-GPU-VRAM dual-bank memory homeostasis and a closed-loop **Epistemic Pause** directly into the `V-MAX-12` sovereign stack and into the live `Node Alpha` / `Vera Rubin` web panels (`src/components/V46DolphinPauseControl.tsx`):
