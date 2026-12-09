@@ -4,6 +4,7 @@
 - Distinguish browser computations, user-supplied inputs and paper-reported hardware measurements; browser execution does not establish CUDA, Android, model or traffic-safety verification.
 - Node Alpha audit traces are session-only, use a versioned browser schema and can be exported; do not claim Python ledger byte parity or durable storage.
 - Keep Node Alpha translations and report content in a shared module so the selected language remains consistent across the tab and full report.
+- Embed Git commit metadata through a Vite virtual module at build time; display it as an app snapshot, never as verified live GitHub sync or a sync timestamp, because local Git cannot establish the provider connection status.
 
 ## Co-Administration Bridge (AntiG on Node Alpha <-> Lovable)
 

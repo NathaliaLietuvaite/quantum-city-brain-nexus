@@ -29,6 +29,7 @@ import {
   type TruthLensFilter,
 } from '@/lib/mission-control';
 import { useI18n } from '@/lib/i18n';
+import GitSyncStatus from '@/components/GitSyncStatus';
 
 const Index = () => {
   const [activeSector, setActiveSector] = useState<MissionSectorId>('labs');
@@ -95,6 +96,7 @@ const Index = () => {
       />
 
       <div className="container mx-auto px-4 py-8">
+        <div className="mb-6"><GitSyncStatus /></div>
         <Tabs value={activeSection} onValueChange={selectTab} className="space-y-6">
           <MissionControlNav
             activeSector={activeSector}
