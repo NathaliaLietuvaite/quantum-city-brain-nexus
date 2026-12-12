@@ -167,15 +167,16 @@ export interface NodeAlphaLiveHudState {
   lockFreeSnapshot?: boolean;
   gpuTempC?: number;
   gpuPowerW?: number;
+  vramUsedMb?: number;
   telemetrySource?: string;
   latestRootHash?: string;
+  nodeAlphaV2PcpReady?: boolean;
+  selfTightenedRcfFloor?: number;
+  activeGStarsCount?: number;
   error?: string;
 }
 
-export async function fetchNodeAlphaLiveState(
-  baseUrl = 'http://127.0.0.1:8137',
-  timeoutMs = 2000,
-): Promise<NodeAlphaLiveHudState> {
+async function probeSingleNodeAlphaEndpoint(baseUrl: string, timeoutMs: number): Promise<NodeAlphaLiveHudState> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -195,8 +196,12 @@ export async function fetchNodeAlphaLiveState(
       lockFreeSnapshot: Boolean(data.lock_free_state_snapshot_active),
       gpuTempC: typeof thermal.gpu_temp_c === 'number' ? thermal.gpu_temp_c : undefined,
       gpuPowerW: typeof thermal.gpu_power_w === 'number' ? thermal.gpu_power_w : undefined,
+      vramUsedMb: typeof thermal.vram_used_mb === 'number' ? thermal.vram_used_mb : undefined,
       telemetrySource: typeof thermal.telemetry_source === 'string' ? thermal.telemetry_source : undefined,
       latestRootHash: typeof data.latest_root_hash === 'string' ? data.latest_root_hash : undefined,
+      nodeAlphaV2PcpReady: Boolean(data.node_alpha_v2_pcp_ready),
+      selfTightenedRcfFloor: typeof data.self_tightened_rcf_floor === 'number' ? data.self_tightened_rcf_floor : undefined,
+      activeGStarsCount: typeof data.active_gstars_count === 'number' ? data.active_gstars_count : undefined,
     };
   } catch (err) {
     return {
@@ -207,4 +212,34 @@ export async function fetchNodeAlphaLiveState(
   } finally {
     clearTimeout(timer);
   }
+}
+
+export async function fetchNodeAlphaLiveState(
+  baseUrl = 'http://127.0.0.1:8000',
+  timeoutMs = 2000,
+): Promise<NodeAlphaLiveHudState> {
+  const v2Probe = await probeSingleNodeAlphaEndpoint(baseUrl, timeoutMs);
+  if (v2Probe.reachable || baseUrl !== 'http://127.0.0.1:8000') {
+    return v2Probe;
+  }
+  return probeSingleNodeAlphaEndpoint('http://127.0.0.1:8137', timeoutMs);
+}
+
+export async function verifyPcpV2PeerOnNodeAlpha(
+  peerNodeId = 'CITY-BRAIN-GANGLION-NODE-01',
+  baseUrl = 'http://127.0.0.1:8000',
+): Promise<Record<string, unknown>> {
+  const res = await fetch(`${baseUrl}/api/v2/peer/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      peer_node_id: peerNodeId,
+      peer_substrate: 'NODE_MIDDLEWARE_ANTIG_SWARM',
+      tamper_signature: false,
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`PCP-V2 peer handshake HTTP ${res.status}`);
+  }
+  return (await res.json()) as Record<string, unknown>;
 }
