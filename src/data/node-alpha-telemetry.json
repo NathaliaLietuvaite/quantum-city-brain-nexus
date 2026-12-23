@@ -1,7 +1,7 @@
 {
   "schema": "NODE_ALPHA_TELEMETRY_SYNC_V2",
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
-  "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V2.0-ALPHA (WORK-ORDER-AG-17)",
+  "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "sync_id": "SYNC-12",
   "test_counts": {
     "python_rtl_passed": 47,
@@ -23,14 +23,14 @@
     "appendix_g_cross_cpu_verdict_seal_sha256": "0538b809f7e75c348db26025ae446f18127e665c2244a06457f15152cda59dc7",
     "rtl_odos_gate_emulator_report_sha256": "6df78bc254c129c5beb68089f93363bb1ab15aec8aff1cc528b7f0f85c5c83bc",
     "rtl_spec_v20_alpha_md_sha256": "620a190a71bc81d2198c1809a5b0afbff757247b83abb1c319a3aa223cb28cb3",
-    "colab_mod142_notebook_sha256": "51a1e4e9c7b4a611b50c82876ec307210c5efd9df7e5e8204e727c50eb0b3265",
+    "colab_mod142_notebook_sha256": "04d69ef62a280673286e5251c3204011ccf5a6ba45b755678def9e8f41fce387",
     "l_vec_q2_30_hex_sha256": "3d18f24028dedcca22ee41d69d00d361100b7533db23cf84130c64a114a26fb6",
     "g3_vec_q2_30_hex_sha256": "3b890d14dac5faf9456fdab31b172578b47a3254fff4d51dfe3bd663f9688a73"
   },
   "colab_mod142_portable_rtl": {
     "epistemic_register": "REGISTER_M",
     "notebook_filename": "PQMS-ODOS-MTSC-V-MAX-12.ipynb",
-    "notebook_sha256": "51a1e4e9c7b4a611b50c82876ec307210c5efd9df7e5e8204e727c50eb0b3265",
+    "notebook_sha256": "04d69ef62a280673286e5251c3204011ccf5a6ba45b755678def9e8f41fce387",
     "colab_url": "https://colab.research.google.com/github/NathaliaLietuvaite/PQMS-SOVEREIGN-CORE-ANDROID-APP/blob/main/PQMS-ODOS-MTSC-V-MAX-12.ipynb",
     "github_url": "https://github.com/NathaliaLietuvaite/PQMS-SOVEREIGN-CORE-ANDROID-APP/blob/main/PQMS-ODOS-MTSC-V-MAX-12.ipynb",
     "golden_checksums_verified": 9,
@@ -41,7 +41,7 @@
     "isotropic_null_controls": 50,
     "isotropic_null_passes": 0,
     "isotropic_max_bleed_lsb": 1,
-    "rtl_ast_py_files": 5,
+    "rtl_ast_py_files": 6,
     "rtl_ast_semicolon_packers": 0,
     "rtl_ast_max_cyclomatic_complexity": 9,
     "rtl_ast_cc_limit": 15
@@ -293,6 +293,46 @@
     "fridu_bleed_l2": 6.774311733017761e-18,
     "in_band_tg1_rcf_raw": 0.84984695,
     "in_band_tg1_delta_e_raw": 0.07507652
+  },
+  "pfad_b_citybrain_dual_soc": {
+    "epistemic_register": "REGISTER_M",
+    "sync_id": "SYNC-51",
+    "passed": true,
+    "b1_dual_soc_mode": "COUPLED_VERILATOR_C_ABI_DUAL_SOC_SIL",
+    "b1_scenarios_passed": 8,
+    "b1_icarus_checks": 18,
+    "b1_lean4_theorems": 8,
+    "b2_geomean_defrag_x": 57.49,
+    "b2_geomean_defrag_db": 17.6,
+    "b2_total_pair_interactions": 23725,
+    "b2_total_4d_collisions": 0,
+    "b2_domains": {
+      "street_ngsim": {
+        "label": "US DOT NGSIM Peachtree St. (13 Vehicles)",
+        "defrag_x": 328.53,
+        "waste_saved_pct": 77.58,
+        "collisions": 0
+      },
+      "avionics_adsb": {
+        "label": "OpenSky Swiss RVSM ADS-B (32 Aircraft)",
+        "defrag_x": 36.77,
+        "waste_saved_pct": 70.53,
+        "collisions": 0
+      },
+      "sidewalk_humanoid": {
+        "label": "ETH BIWI Sidewalk + 4 EC2/FALCON Humanoids (49 Agents)",
+        "defrag_x": 15.73,
+        "waste_saved_pct": 83.32,
+        "collisions": 0
+      }
+    },
+    "b3_qfn64_contract": {
+      "falcon_pins": 64,
+      "ec2_pins": 64,
+      "end_to_end_cycles": 865,
+      "end_to_end_us": 8.65,
+      "act_safe_clamp_cycles": 0
+    }
   },
   "rtl_v20_alpha": {
     "epistemic_register": "REGISTER_M",

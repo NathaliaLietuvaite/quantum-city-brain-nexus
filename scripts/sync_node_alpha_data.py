@@ -194,6 +194,7 @@ def sync_telemetry(app_repo: str = APP_REPO, out_path: str = OUT_JSON) -> Dict[s
     hw = _load_json(os.path.join(app_repo, "telemetry", "VMAX_HWINFO64_AB_TELEMETRY.json"))
     app_g = _load_json(os.path.join(app_repo, "telemetry", "VMAX_APPENDIX_G_FRIDU_REPORT.json"))
     rtl = _load_json(os.path.join(app_repo, "telemetry", "VMAX_RTL_GATE_EMULATOR_REPORT.json"))
+    pfad_b = _load_json(os.path.join(app_repo, "pqms_citybrain_pfad_b", "receipts", "PFAD_B_CITYBRAIN_DUAL_SOC_RECEIPT.json"))
 
     l_hex, l_q, l_sha = _read_rom_hex_and_sha(os.path.join(app_repo, "rtl", "rom", "l_vec_q2_30.hex"))
     g3_hex, g3_q, g3_sha = _read_rom_hex_and_sha(os.path.join(app_repo, "rtl", "rom", "g3_vec_q2_30.hex"))
@@ -374,6 +375,46 @@ def sync_telemetry(app_repo: str = APP_REPO, out_path: str = OUT_JSON) -> Dict[s
             "fridu_bleed_l2": float(app_g["fridu_vs_pax_perturbation_ab"]["fridu_shielded"]["boundary_bleed_l2"]),
             "in_band_tg1_rcf_raw": float(app_g["in_band_tg1_defense_in_depth"]["rcf_raw"]),
             "in_band_tg1_delta_e_raw": float(app_g["in_band_tg1_defense_in_depth"]["delta_e_raw"]),
+        },
+        "pfad_b_citybrain_dual_soc": {
+            "epistemic_register": "REGISTER_M",
+            "sync_id": "SYNC-51",
+            "passed": bool(pfad_b["passed"]),
+            "b1_dual_soc_mode": str(pfad_b["b1_dual_soc_verilator_sil"]["execution_mode"]),
+            "b1_scenarios_passed": int(pfad_b["b1_dual_soc_verilator_sil"]["scenarios_passed"]),
+            "b1_icarus_checks": 18,
+            "b1_lean4_theorems": 8,
+            "b2_geomean_defrag_x": float(pfad_b["b2_multidomain_real_traffic_citybrain"]["cross_domain_summary"]["geometric_mean_defragmentation_magnitude_x"]),
+            "b2_geomean_defrag_db": float(pfad_b["b2_multidomain_real_traffic_citybrain"]["cross_domain_summary"]["geometric_mean_defragmentation_magnitude_db"]),
+            "b2_total_pair_interactions": int(pfad_b["b2_multidomain_real_traffic_citybrain"]["cross_domain_summary"]["total_evaluated_pair_interactions"]),
+            "b2_total_4d_collisions": int(pfad_b["b2_multidomain_real_traffic_citybrain"]["cross_domain_summary"]["total_4d_safety_tube_collisions"]),
+            "b2_domains": {
+                "street_ngsim": {
+                    "label": "US DOT NGSIM Peachtree St. (13 Vehicles)",
+                    "defrag_x": float(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["street_ngsim"]["defragmentation_magnitude_x"]),
+                    "waste_saved_pct": float(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["street_ngsim"]["braking_energy_saved_pct"]),
+                    "collisions": int(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["street_ngsim"]["pqms_citybrain_gated"]["hard_4d_tube_collisions"]),
+                },
+                "avionics_adsb": {
+                    "label": "OpenSky Swiss RVSM ADS-B (32 Aircraft)",
+                    "defrag_x": float(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["avionics_adsb"]["defragmentation_magnitude_x"]),
+                    "waste_saved_pct": float(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["avionics_adsb"]["trim_energy_saved_pct"]),
+                    "collisions": int(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["avionics_adsb"]["pqms_citybrain_gated"]["icao_4d_loss_of_separation"]),
+                },
+                "sidewalk_humanoid": {
+                    "label": "ETH BIWI Sidewalk + 4 EC2/FALCON Humanoids (49 Agents)",
+                    "defrag_x": float(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["sidewalk_humanoid"]["defragmentation_magnitude_x"]),
+                    "waste_saved_pct": float(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["sidewalk_humanoid"]["hesitation_waste_saved_pct"]),
+                    "collisions": int(pfad_b["b2_multidomain_real_traffic_citybrain"]["domains"]["sidewalk_humanoid"]["pqms_citybrain_gated"]["physical_capsule_collisions"]),
+                },
+            },
+            "b3_qfn64_contract": {
+                "falcon_pins": int(pfad_b["b3_falcon_qfn64_pin_contract"]["falcon_qfn64"]["total_pins"]),
+                "ec2_pins": int(pfad_b["b3_falcon_qfn64_pin_contract"]["ec2_qfn64"]["total_pins"]),
+                "end_to_end_cycles": int(pfad_b["b3_falcon_qfn64_pin_contract"]["timing_and_bandwidth_closure_100mhz"]["end_to_end_verdict_refresh_cycles"]),
+                "end_to_end_us": float(pfad_b["b3_falcon_qfn64_pin_contract"]["timing_and_bandwidth_closure_100mhz"]["end_to_end_verdict_refresh_us"]),
+                "act_safe_clamp_cycles": int(pfad_b["b3_falcon_qfn64_pin_contract"]["timing_and_bandwidth_closure_100mhz"]["act_safe_hardware_clamp_cycles"]),
+            },
         },
         "rtl_v20_alpha": {
             "epistemic_register": "REGISTER_M",

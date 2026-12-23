@@ -205,7 +205,7 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     const colab = telemetry.colab_mod142_portable_rtl;
     assert.equal(
       telemetry.golden_seals.colab_mod142_notebook_sha256,
-      '51a1e4e9c7b4a611b50c82876ec307210c5efd9df7e5e8204e727c50eb0b3265',
+      '04d69ef62a280673286e5251c3204011ccf5a6ba45b755678def9e8f41fce387',
     );
     assert.equal(colab.notebook_sha256, telemetry.golden_seals.colab_mod142_notebook_sha256);
     assert.equal(colab.golden_checksums_verified, 9);
@@ -484,5 +484,16 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     assert.equal(st.thermalPauseRemainingSec, 0);
     assert.equal(st.heartbeatCount, 1);
     assert.ok(st.gpuTempC < 65.0);
+  });
+
+  test('Pfad B [SYNC-51] Dual-SoC EC2+FALCON, 3-domain real trajectory defragmentation & QFN-64 contract are sealed', () => {
+    const pb = telemetry.pfad_b_citybrain_dual_soc;
+    assert.equal(pb.passed, true);
+    assert.equal(pb.b1_scenarios_passed, 8);
+    assert.equal(pb.b2_total_4d_collisions, 0);
+    assert.ok(pb.b2_geomean_defrag_x > 15.0);
+    assert.equal(pb.b3_qfn64_contract.falcon_pins, 64);
+    assert.equal(pb.b3_qfn64_contract.ec2_pins, 64);
+    assert.equal(pb.b3_qfn64_contract.act_safe_clamp_cycles, 0);
   });
 });

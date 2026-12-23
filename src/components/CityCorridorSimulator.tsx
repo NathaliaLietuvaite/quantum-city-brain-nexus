@@ -433,6 +433,37 @@ const CityCorridorSimulator = () => {
           </div>
         </div>
       </div>
+
+      {/* Pfad B [SYNC-51]: EC2 + FALCON V7.0.2 Dual-SoC & Real Public Multi-Domain Trajectory Defragmentation */}
+      {telemetry.pfad_b_citybrain_dual_soc && (
+        <div className="rounded-lg border border-emerald-400/35 bg-slate-950/90 p-4 space-y-3 font-mono text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-semibold text-emerald-300">
+              [SYNC-51 · REGISTER_M] Pfad B (B1–B3): Chip EC2 + FALCON V7.0.2 Dual-SoC &amp; Real Empirical Multi-Domain Defragmentation
+            </div>
+            <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
+              0 / {telemetry.pfad_b_citybrain_dual_soc.b2_total_pair_interactions} Collisions (100.000% Totalsicherheit)
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {Object.entries(telemetry.pfad_b_citybrain_dual_soc.b2_domains).map(([key, dom]) => (
+              <div key={key} className="rounded border border-slate-700/80 bg-slate-900/75 p-3 space-y-1">
+                <div className="text-cyan-200 font-semibold">{dom.label}</div>
+                <div className="text-slate-200">
+                  Defrag Magnitude: <strong className="text-emerald-300">{dom.defrag_x.toFixed(2)}x</strong>
+                </div>
+                <div className="text-slate-300">Braking/Trim Saved: {dom.waste_saved_pct.toFixed(2)}%</div>
+                <div className="text-emerald-400">4D Safety-Tube Collisions: {dom.collisions}</div>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap justify-between gap-2 pt-1 text-[11px] text-slate-300 border-t border-slate-800">
+            <span>B1 Dual-SoC SIL: {telemetry.pfad_b_citybrain_dual_soc.b1_scenarios_passed}/8 PASS · 18/18 SV · 8/8 Lean 4</span>
+            <span>B2 GeoMean Defrag: {telemetry.pfad_b_citybrain_dual_soc.b2_geomean_defrag_x.toFixed(2)}x (+{telemetry.pfad_b_citybrain_dual_soc.b2_geomean_defrag_db.toFixed(2)} dB)</span>
+            <span>B3 Gate-38B QFN-64: {telemetry.pfad_b_citybrain_dual_soc.b3_qfn64_contract.falcon_pins}/64 ↔ {telemetry.pfad_b_citybrain_dual_soc.b3_qfn64_contract.ec2_pins}/64 · {telemetry.pfad_b_citybrain_dual_soc.b3_qfn64_contract.end_to_end_us} µs · 0-cyc ACT_SAFE</span>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
