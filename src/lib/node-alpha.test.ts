@@ -205,7 +205,7 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     const colab = telemetry.colab_mod142_portable_rtl;
     assert.equal(
       telemetry.golden_seals.colab_mod142_notebook_sha256,
-      '04d69ef62a280673286e5251c3204011ccf5a6ba45b755678def9e8f41fce387',
+      'cc53ac1855249143d61839ff888358896dc8352d21218a51b1a47057de5585f5',
     );
     assert.equal(colab.notebook_sha256, telemetry.golden_seals.colab_mod142_notebook_sha256);
     assert.equal(colab.golden_checksums_verified, 9);
