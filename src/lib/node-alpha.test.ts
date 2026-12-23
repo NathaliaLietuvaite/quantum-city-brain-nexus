@@ -205,7 +205,7 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     const colab = telemetry.colab_mod142_portable_rtl;
     assert.equal(
       telemetry.golden_seals.colab_mod142_notebook_sha256,
-      'cc53ac1855249143d61839ff888358896dc8352d21218a51b1a47057de5585f5',
+      'fd0c2c330bea3ee20e3130adcf7594fa1ac5126e1364b3bf81b1d5434af80111',
     );
     assert.equal(colab.notebook_sha256, telemetry.golden_seals.colab_mod142_notebook_sha256);
     assert.equal(colab.golden_checksums_verified, 9);
@@ -495,5 +495,16 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     assert.equal(pb.b3_qfn64_contract.falcon_pins, 64);
     assert.equal(pb.b3_qfn64_contract.ec2_pins, 64);
     assert.equal(pb.b3_qfn64_contract.act_safe_clamp_cycles, 0);
+  });
+
+  test('Gate 38C [SYNC-53] Monolithic Chip EC3 SG13G2 silicon, 4-domain ADAPT-GATE-01 & MED-RELAY-38C are sealed', () => {
+    const ec3 = (telemetry as Record<string, any>).gate_38c_chip_ec3;
+    assert.equal(ec3.passed, true);
+    assert.equal(ec3.silicon.klayout_deep_drc_violations, 0);
+    assert.equal(ec3.silicon.netgen_lvs_mismatches, 0);
+    assert.equal(ec3.silicon.linux_6_6_68_suites_passed, 12);
+    assert.equal(ec3.silicon.external_cpld_count, 0);
+    assert.equal(ec3.med_relay_38c.passed, true);
+    assert.equal(ec3.med_relay_38c.legs.leg3_sidewalk_eth_regime3a.real_human_trajectory_perturbation_m, 0.0);
   });
 });

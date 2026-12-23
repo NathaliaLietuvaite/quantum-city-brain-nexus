@@ -195,6 +195,7 @@ def sync_telemetry(app_repo: str = APP_REPO, out_path: str = OUT_JSON) -> Dict[s
     app_g = _load_json(os.path.join(app_repo, "telemetry", "VMAX_APPENDIX_G_FRIDU_REPORT.json"))
     rtl = _load_json(os.path.join(app_repo, "telemetry", "VMAX_RTL_GATE_EMULATOR_REPORT.json"))
     pfad_b = _load_json(os.path.join(app_repo, "pqms_citybrain_pfad_b", "receipts", "PFAD_B_CITYBRAIN_DUAL_SOC_RECEIPT.json"))
+    ec3_g38c = _load_json(os.path.join(app_repo, "pqms_ec3_gate38c", "receipts", "EC3_GATE38C_CITYBRAIN_RECEIPT.json"))
 
     l_hex, l_q, l_sha = _read_rom_hex_and_sha(os.path.join(app_repo, "rtl", "rom", "l_vec_q2_30.hex"))
     g3_hex, g3_q, g3_sha = _read_rom_hex_and_sha(os.path.join(app_repo, "rtl", "rom", "g3_vec_q2_30.hex"))
@@ -415,6 +416,16 @@ def sync_telemetry(app_repo: str = APP_REPO, out_path: str = OUT_JSON) -> Dict[s
                 "end_to_end_us": float(pfad_b["b3_falcon_qfn64_pin_contract"]["timing_and_bandwidth_closure_100mhz"]["end_to_end_verdict_refresh_us"]),
                 "act_safe_clamp_cycles": int(pfad_b["b3_falcon_qfn64_pin_contract"]["timing_and_bandwidth_closure_100mhz"]["act_safe_hardware_clamp_cycles"]),
             },
+        },
+        "gate_38c_chip_ec3": {
+            "epistemic_register": "REGISTER_M",
+            "sync_id": "SYNC-53",
+            "passed": bool(ec3_g38c["passed"]),
+            "paper_path": "/Quantum-City-Brain-Gate-38c-Chip-EC3.md",
+            "dieshot_path": "/docs/figures/QMK_EC3_GATE38C_SOC_SG13G2_DIESHOT.png",
+            "blueprint_path": "/docs/figures/Quantum-City-Brain-Gate-38c-Chip-EC3-BLUEPRINT.jpg",
+            "silicon": ec3_g38c["ec3_monolithic_sg13g2_silicon"],
+            "med_relay_38c": ec3_g38c["med_relay_38c_crossdomain_project"],
         },
         "rtl_v20_alpha": {
             "epistemic_register": "REGISTER_M",
