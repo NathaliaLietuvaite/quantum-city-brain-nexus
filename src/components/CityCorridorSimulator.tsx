@@ -56,17 +56,17 @@ const CityCorridorSimulator = () => {
 
   const handleEc3Morph = (targetId: number) => {
     if (!ec3Quiescent) {
-      setEc3LastEvent(`0-CYCLE SLVERR (SIGBUS) + IRQ4: Mid-maneuver morph ${ec3Domain}->${targetId} VETOED (cmd != 0)!`);
+      setEc3LastEvent(`0-CYCLE SLVERR (SIGSEGV scause=7) + IRQ4: Mid-maneuver morph ${ec3Domain}->${targetId} VETOED (cmd != 0)!`);
       return;
     }
     if (targetId === 3 && !ec3AuthValid) {
-      setEc3LastEvent('0-CYCLE SLVERR (SIGBUS) + IRQ4: Forged Emergency Token (expected 0xE338_C911) VETOED!');
+      setEc3LastEvent('0-CYCLE SLVERR (SIGSEGV scause=7) + IRQ4: Forged Emergency Token (expected 0xE338_C911) VETOED!');
       return;
     }
     const nextTag = ((((ec3ChainTag & 0xffffff) << 8) | 0xa0 | ((ec3Domain & 3) << 2) | (targetId & 3)) ^ 0xec3038c1) >>> 0;
     setEc3Domain(targetId);
     setEc3ChainTag(nextTag);
-    setEc3LastEvent(`8-CYCLE SS1 DWELL (96.0 ns) PASS: Morphed ${ec3Domain}->${targetId} · ChainTag=0x${nextTag.toString(16).toUpperCase().padStart(8, '0')}`);
+    setEc3LastEvent(`8-CYCLE SS1 DWELL (100.0 ns @ 80 MHz) PASS: Morphed ${ec3Domain}->${targetId} · ChainTag=0x${nextTag.toString(16).toUpperCase().padStart(8, '0')}`);
   };
 
 
@@ -495,7 +495,7 @@ const CityCorridorSimulator = () => {
         </div>
       )}
 
-      {/* Gate 38C [SYNC-53]: Monolithic Chip EC3 Cross-Domain Hardware Adaptivity & Project MED-RELAY-38C */}
+      {/* Gate 38C [SYNC-54]: Monolithic Chip EC3 Cross-Domain Hardware Adaptivity & Project MED-RELAY-38C */}
       {(telemetry as Record<string, any>).gate_38c_chip_ec3 && (() => {
         const g38c = (telemetry as Record<string, any>).gate_38c_chip_ec3;
         const sil = g38c.silicon;
@@ -508,7 +508,7 @@ const CityCorridorSimulator = () => {
           <div className="rounded-lg border border-cyan-400/45 bg-slate-950/95 p-4 space-y-4 font-mono text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-semibold text-cyan-300">
-                [SYNC-53 · Gate 38C · REGISTER_M/T] Monolithic Chip EC3 (IHP SG13G2 130 nm) — ADAPT-GATE-01 &amp; Project MED-RELAY-38C
+                [SYNC-54 · Gate 38C · REGISTER_M/T] Monolithic Chip EC3 (IHP SG13G2 130 nm) — ADAPT-GATE-01 &amp; Project MED-RELAY-38C
               </div>
               <div className="flex flex-wrap gap-2">
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
@@ -612,7 +612,7 @@ const CityCorridorSimulator = () => {
                   </div>
                 </div>
                 <div className="text-[11px] text-slate-300 pt-1 border-t border-slate-800">
-                  SG13G2 Silicon: {sil.total_mapped_cells.toLocaleString()} cells · {sil.sram_macros_embedded} SRAMs · {sil.typ_83p33mhz_fmax_mhz} MHz Typ ({sil.typ_total_power_mw} mW) / {sil.orbital_50mhz_125c_fmax_mhz} MHz +125°C Orbital · Linux 6.6.68 {sil.linux_6_6_68_suites_passed}/12 · Lean4 10/10 · 88B PCP-V2
+                  SG13G2 Silicon: {sil.total_mapped_cells.toLocaleString()} cells · {sil.sram_macros_embedded} SRAMs · 80 MHz MPW (+{sil.typ_80mhz_setup_slack_ns} ns Setup, {sil.typ_80mhz_fmax_mhz} MHz f_max, {sil.typ_total_power_mw} mW) · -40°C Hold +{sil.fast_m40c_hold_slack_ns} ns · +125°C Orbital {sil.orbital_50mhz_125c_fmax_mhz} MHz · Linux 6.6.68 {sil.linux_6_6_68_suites_passed}/12 · Lean4 10/10 · 88B PCP-V2
                 </div>
               </div>
             </div>

@@ -419,7 +419,7 @@ def sync_telemetry(app_repo: str = APP_REPO, out_path: str = OUT_JSON) -> Dict[s
         },
         "gate_38c_chip_ec3": {
             "epistemic_register": "REGISTER_M",
-            "sync_id": "SYNC-53",
+            "sync_id": "SYNC-54",
             "passed": bool(ec3_g38c["passed"]),
             "paper_path": "/Quantum-City-Brain-Gate-38c-Chip-EC3.md",
             "dieshot_path": "/docs/figures/QMK_EC3_GATE38C_SOC_SG13G2_DIESHOT.png",
