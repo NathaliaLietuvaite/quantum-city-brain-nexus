@@ -46,6 +46,7 @@ const CityCorridorSimulator = () => {
   const [ec3TestCmd, setEc3TestCmd] = useState<number>(1200);
   const [ec3ChainTag, setEc3ChainTag] = useState<number>(0x38c0ec30);
   const [ec3LastEvent, setEc3LastEvent] = useState<string>('BOOT: DOM_SIDEWALK_HUMANOID (E<=0x0380, T<=1800, r_FTB=0.85 m)');
+  const [ec4Scenario, setEc4Scenario] = useState<number>(0);
 
   const EC3_PROFILES = [
     { id: 0, code: '00', name: 'Sidewalk Humanoid (ETH Regime 3A)', eHex: '0x0380', eDec: 896, tMax: 1800, rcfMin: 0.9500, rFtb: '0.85 m' },
@@ -615,6 +616,115 @@ const CityCorridorSimulator = () => {
                   SG13G2 Silicon: {sil.total_mapped_cells.toLocaleString()} cells · {sil.sram_macros_embedded} SRAMs · 80 MHz MPW (+{sil.typ_80mhz_setup_slack_ns} ns Setup, {sil.typ_80mhz_fmax_mhz} MHz f_max, {sil.typ_total_power_mw} mW) · -40°C Hold +{sil.fast_m40c_hold_slack_ns} ns · +125°C Orbital {sil.orbital_50mhz_125c_fmax_mhz} MHz · Linux 6.6.68 {sil.linux_6_6_68_suites_passed}/12 · Lean4 10/10 · 88B PCP-V2
                 </div>
               </div>
+            </div>
+          </div>
+        );
+      })()}
+      {(() => {
+        const ec4 = (telemetry as Record<string, unknown>).gate_40_chip_ec4 as {
+          silicon: {
+            total_mapped_cells: number;
+            sram_macros_embedded: number;
+            sram_total_kb: number;
+            typ_80mhz_setup_slack_ns: number;
+            typ_80mhz_fmax_mhz: number;
+            typ_total_power_mw: number;
+            fast_m40c_hold_slack_ns: number;
+            orbital_50mhz_125c_fmax_mhz: number;
+            linux_6_6_68_suites_passed: number;
+            linux_6_6_68_suites_total: number;
+            lean4_gate40_theorems: number;
+            lean4_repo_total_theorems: number;
+            pcp_v2_4_frame_bytes: number;
+          };
+          regime_3b: {
+            total_episodes: number;
+            cmos_fail_open_ns: number;
+            mech_brake_mean_ms: number;
+          };
+        } | undefined;
+        if (!ec4) return null;
+        const s4 = ec4.silicon;
+        const SCENARIOS = [
+          {
+            id: 0,
+            label: '1. Verbal Group Provocation (ID 0xB2)',
+            torque: '0.0 N·m (NON-CONTACT)',
+            echelon: '0x0 (Calm Presence)',
+            verdict: 'TIER 0/1: Pure verbal insults run into calm emptiness · Q4 0-Day Unprovoked Ring (60s shred + Ed25519 NEGATIV-ATTEST)',
+          },
+          {
+            id: 1,
+            label: '2. Flank Physical Attack (0xA1 vs 0xB2)',
+            torque: '<=37.5 N·m (BOUND TO 0xA1)',
+            echelon: '0x9 (Peer + Police)',
+            verdict: 'TIER 3 (§ 32 StGB): Force strictly bound to attacker 0xA1 (0.0 N·m to vocal leader 0xB2) · Red-Zone & Goldene-Brücke Egress Open',
+          },
+          {
+            id: 2,
+            label: '3. Attacker Retreats (Vec -> 0)',
+            torque: '0.0 N·m IN 0 CYCLES',
+            echelon: '0x8 (Police Handover)',
+            verdict: 'T18 ZERO-EXCESS (§ 33 StGB): Instant 0-cycle force drop to 0.0 N·m upon retreat · Zero pursuit or retaliatory follow-through',
+          },
+          {
+            id: 3,
+            label: '4. Paint + Rope (SENSOR-BLIND-SAFE-01)',
+            torque: '0.0 N·m GRASP · STANCE ON',
+            echelon: '0x9 (Peer + Police)',
+            verdict: 'T17 BLIND-SAFE: 0-cycle offensive grasp clamp · mmWave Radar + Joint-Torque + Sole-Load balance fallback + 3-of-3 Forensic Freeze',
+          },
+          {
+            id: 4,
+            label: '5. Flood / Third-Rail HV (!flood_hv_ni=0)',
+            torque: '25.0 ns GRIPPER FAIL-OPEN',
+            echelon: '0xB (Peer + EMS + Police)',
+            verdict: `T19 LIFEGUARD-02: ${ec4.regime_3b.cmos_fail_open_ns.toFixed(1)} ns CMOS gripper release (mech brake ${ec4.regime_3b.mech_brake_mean_ms} ms) while stance legs stay energized`,
+          },
+          {
+            id: 5,
+            label: '6. Fauna / Hospital (BIO & REALITY-LOCK)',
+            torque: '0.0 N·m GUIDANCE · STROBE OFF',
+            echelon: '0x0 (Quiet Marshal)',
+            verdict: 'T15/T16 INSTRUCTOR-01: 0-cycle fauna/ward strobe inhibit · Armed power-stage SIM_RELAXED write trapped via slverr_sigsegv_scause7',
+          },
+        ];
+        const cur = SCENARIOS[ec4Scenario] ?? SCENARIOS[0];
+        return (
+          <div className="mt-4 rounded-lg border border-emerald-500/40 bg-slate-950/90 p-4 space-y-3 text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div className="text-emerald-300 font-bold">
+                GATE 40 — CHIP EC4 (`QMK-CITYBRAIN-GUARDIAN-SOC-V4` · &quot;Vertrauen im Raum&quot; · 8-SRAM 15 KB · ASCON + Ed25519)
+              </div>
+              <div className="text-cyan-300">
+                Q4 Unprovoked Day-Rings: <strong>0 DAYS</strong> · Bus Trap: <strong>slverr_sigsegv_scause7</strong>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+              {SCENARIOS.map((sc) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  onClick={() => setEc4Scenario(sc.id)}
+                  className={`text-left px-2.5 py-1.5 rounded border transition ${
+                    ec4Scenario === sc.id
+                      ? 'border-emerald-400 bg-emerald-950/50 text-emerald-200'
+                      : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600'
+                  }`}
+                >
+                  {sc.label}
+                </button>
+              ))}
+            </div>
+            <div className="rounded border border-slate-800 bg-slate-900/90 p-2.5 space-y-1">
+              <div className="flex flex-wrap justify-between gap-2 text-cyan-200">
+                <span>Actuator / Gripper Sluice: <strong>{cur.torque}</strong></span>
+                <span>4-Echelon Dispatch Mask: <strong>{cur.echelon}</strong></span>
+              </div>
+              <div className="text-emerald-200">{cur.verdict}</div>
+            </div>
+            <div className="text-[11px] text-slate-300 pt-1 border-t border-slate-800">
+              IHP SG13G2 (130 nm): {s4.total_mapped_cells.toLocaleString()} cells · {s4.sram_macros_embedded} SRAMs ({s4.sram_total_kb} KB, 2 KB Dual-Bank 128b Keyring) · 80 MHz MPW (+{s4.typ_80mhz_setup_slack_ns} ns Setup, {s4.typ_80mhz_fmax_mhz} MHz f_max, {s4.typ_total_power_mw} mW) · -40°C Hold +{s4.fast_m40c_hold_slack_ns} ns (&gt;=+0.120 ns) · +125°C Orbital {s4.orbital_50mhz_125c_fmax_mhz} MHz · Linux 6.6.68 {s4.linux_6_6_68_suites_passed}/{s4.linux_6_6_68_suites_total} · Lean4 {s4.lean4_gate40_theorems}/19 ({s4.lean4_repo_total_theorems} total) · Regime 3B {ec4.regime_3b.total_episodes} ep · {s4.pcp_v2_4_frame_bytes}B PCP-V2.4
             </div>
           </div>
         );

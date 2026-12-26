@@ -205,7 +205,7 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     const colab = telemetry.colab_mod142_portable_rtl;
     assert.equal(
       telemetry.golden_seals.colab_mod142_notebook_sha256,
-      '7d2c5656a81faf56a64cea9545812f2fa5f525170d7b989a623ed4d0f28ec3fe',
+      '55ac27b146489ea3e7820d678bc0063d98bf4e11e691eb10cd39ded3c8ec87b8',
     );
     assert.equal(colab.notebook_sha256, telemetry.golden_seals.colab_mod142_notebook_sha256);
     assert.equal(colab.golden_checksums_verified, 9);
@@ -508,5 +508,23 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     assert.equal(ec3.silicon.fast_m40c_hold_slack_ns >= 0.06, true);
     assert.equal(ec3.med_relay_38c.passed, true);
     assert.equal(ec3.med_relay_38c.legs.leg3_sidewalk_eth_regime3a.real_human_trajectory_perturbation_m, 0.0);
+  });
+
+  test('Gate 40 Chip EC4 (QMK-CITYBRAIN-GUARDIAN-SOC-V4) 8-SRAM SG13G2 & Subway Resilience telemetry is sealed', () => {
+    const ec4 = telemetry.gate_40_chip_ec4;
+    assert.equal(ec4.passed, true);
+    assert.equal(ec4.sync_id, 'SYNC-56');
+    assert.equal(ec4.bus_trap_mechanism, 'slverr_sigsegv_scause7');
+    assert.equal(ec4.q4_unprovoked_multiday_retention_days, 0);
+    assert.equal(ec4.silicon.sram_macros_embedded, 8);
+    assert.equal(ec4.silicon.sram_total_kb, 15);
+    assert.equal(ec4.silicon.klayout_drc_violations, 0);
+    assert.equal(ec4.silicon.netgen_lvs_mismatches, 0);
+    assert.equal(ec4.silicon.fast_m40c_hold_slack_ns >= 0.12, true);
+    assert.equal(ec4.silicon.linux_6_6_68_suites_passed, 21);
+    assert.equal(ec4.silicon.lean4_gate40_theorems, 19);
+    assert.equal(ec4.silicon.pcp_v2_4_frame_bytes, 128);
+    assert.equal(ec4.regime_3b.passed, true);
+    assert.equal(ec4.regime_3b.total_episodes, 2400);
   });
 });

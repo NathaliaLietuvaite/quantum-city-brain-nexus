@@ -23,14 +23,14 @@
     "appendix_g_cross_cpu_verdict_seal_sha256": "0538b809f7e75c348db26025ae446f18127e665c2244a06457f15152cda59dc7",
     "rtl_odos_gate_emulator_report_sha256": "6df78bc254c129c5beb68089f93363bb1ab15aec8aff1cc528b7f0f85c5c83bc",
     "rtl_spec_v20_alpha_md_sha256": "620a190a71bc81d2198c1809a5b0afbff757247b83abb1c319a3aa223cb28cb3",
-    "colab_mod142_notebook_sha256": "7d2c5656a81faf56a64cea9545812f2fa5f525170d7b989a623ed4d0f28ec3fe",
+    "colab_mod142_notebook_sha256": "55ac27b146489ea3e7820d678bc0063d98bf4e11e691eb10cd39ded3c8ec87b8",
     "l_vec_q2_30_hex_sha256": "3d18f24028dedcca22ee41d69d00d361100b7533db23cf84130c64a114a26fb6",
     "g3_vec_q2_30_hex_sha256": "3b890d14dac5faf9456fdab31b172578b47a3254fff4d51dfe3bd663f9688a73"
   },
   "colab_mod142_portable_rtl": {
     "epistemic_register": "REGISTER_M",
     "notebook_filename": "PQMS-ODOS-MTSC-V-MAX-12.ipynb",
-    "notebook_sha256": "7d2c5656a81faf56a64cea9545812f2fa5f525170d7b989a623ed4d0f28ec3fe",
+    "notebook_sha256": "55ac27b146489ea3e7820d678bc0063d98bf4e11e691eb10cd39ded3c8ec87b8",
     "colab_url": "https://colab.research.google.com/github/NathaliaLietuvaite/PQMS-SOVEREIGN-CORE-ANDROID-APP/blob/main/PQMS-ODOS-MTSC-V-MAX-12.ipynb",
     "github_url": "https://github.com/NathaliaLietuvaite/PQMS-SOVEREIGN-CORE-ANDROID-APP/blob/main/PQMS-ODOS-MTSC-V-MAX-12.ipynb",
     "golden_checksums_verified": 9,
@@ -512,6 +512,51 @@
         "spoof_vetoes_total": 2,
         "final_hardware_chain_tag_hex": "0x87625465"
       }
+    }
+  },
+  "gate_40_chip_ec4": {
+    "epistemic_register": "REGISTER_M",
+    "sync_id": "SYNC-56",
+    "gate_id": "GATE-40-CHIP-EC4",
+    "chip_id": "QMK-CITYBRAIN-GUARDIAN-SOC-V4",
+    "passed": true,
+    "bus_trap_mechanism": "slverr_sigsegv_scause7",
+    "q4_unprovoked_multiday_retention_days": 0,
+    "paper_path": "/PQMS-ODOS-MTSC-SECURITY-ROBOT-V2.md",
+    "dieshot_path": "/docs/figures/QMK_EC4_GATE40_SOC_SG13G2_DIESHOT.png",
+    "blueprint_path": "/docs/figures/PQMS-ODOS-MTSC-SECURITY-ROBOT-V2-BLUEPRINT.jpg",
+    "silicon": {
+      "die_um": [
+        2772.0,
+        2041.2
+      ],
+      "die_area_mm2": 5.658206,
+      "core_utilization_pct": 66.0,
+      "total_mapped_cells": 145144,
+      "sram_macros_embedded": 8,
+      "sram_total_kb": 15,
+      "dual_bank_128b_keyring_kb": 2,
+      "package_target": "QFN-88 (64 signal + 24 power/GND = 88 pins)",
+      "klayout_drc_violations": 0,
+      "netgen_lvs_mismatches": 0,
+      "typ_80mhz_setup_slack_ns": 0.3357,
+      "typ_80mhz_fmax_mhz": 82.21,
+      "typ_total_power_mw": 121.8751,
+      "fast_m40c_hold_slack_ns": 0.1281,
+      "orbital_50mhz_125c_fmax_mhz": 52.61,
+      "postroute_gate_checks_passed": 24,
+      "linux_6_6_68_suites_passed": 21,
+      "linux_6_6_68_suites_total": 21,
+      "lean4_gate40_theorems": 19,
+      "lean4_repo_total_theorems": 101,
+      "pcp_v2_4_frame_bytes": 128,
+      "gds_sha256": "804cfb158d7bc21a8eac14819645630619dc4d41e4f4a446af60abc0e4f21f2c"
+    },
+    "regime_3b": {
+      "total_episodes": 2400,
+      "cmos_fail_open_ns": 25.0,
+      "mech_brake_mean_ms": 23.5,
+      "passed": true
     }
   },
   "rtl_v20_alpha": {
