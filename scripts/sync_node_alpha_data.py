@@ -200,6 +200,9 @@ def sync_telemetry(app_repo: str = APP_REPO, out_path: str = OUT_JSON) -> Dict[s
     ec4_soc = _load_json(os.path.join(qmk_repo, "telemetry", "QMK_EC4_GATE40_SOC_RECEIPT.json"))
     ec4_lnx = _load_json(os.path.join(qmk_repo, "telemetry", "QMK_EC4_GATE40_LINUX_RECEIPT.json"))
     ec4_r3b = _load_json(os.path.join(qmk_repo, "telemetry", "QMK_EC4_GATE40_REGIME3B_RECEIPT.json"))
+    ec5_soc = _load_json(os.path.join(qmk_repo, "telemetry", "QMK_EC5_GATE41_SOC_RECEIPT.json"))
+    ec5_lnx = _load_json(os.path.join(qmk_repo, "telemetry", "QMK_EC5_GATE41_LINUX_RECEIPT.json"))
+    ec5_r3c = _load_json(os.path.join(qmk_repo, "telemetry", "QMK_EC5_GATE41_REGIME3C_RECEIPT.json"))
 
     l_hex, l_q, l_sha = _read_rom_hex_and_sha(os.path.join(app_repo, "rtl", "rom", "l_vec_q2_30.hex"))
     g3_hex, g3_q, g3_sha = _read_rom_hex_and_sha(os.path.join(app_repo, "rtl", "rom", "g3_vec_q2_30.hex"))
@@ -471,6 +474,52 @@ def sync_telemetry(app_repo: str = APP_REPO, out_path: str = OUT_JSON) -> Dict[s
                 "cmos_fail_open_ns": ec4_r3b["timing_separation_audit"]["digital_cmos_fail_open_cutoff_ns"],
                 "mech_brake_mean_ms": ec4_r3b["timing_separation_audit"]["electromechanical_gripper_release_mean_ms"],
                 "passed": ec4_r3b["passed"],
+            },
+        },
+        "gate_41_chip_ec5": {
+            "epistemic_register": "REGISTER_M",
+            "sync_id": "SYNC-57",
+            "gate_id": "GATE-41-CHIP-EC5",
+            "chip_id": "QMK-INVESTIGATOR-COMMAND-SOC-V5",
+            "passed": bool(ec5_soc["passed"] and ec5_lnx["passed"] and ec5_r3c["passed"]),
+            "bus_trap_mechanism": "slverr_sigsegv_scause7",
+            "q4_unprovoked_multiday_retention_days": 0,
+            "zero_upward_override": True,
+            "zero_external_kill_switch_fail_op": True,
+            "paper_path": "/PQMS-ODOS-MTSC-SECURITY-ROBOT-V3.md",
+            "dieshot_path": "/docs/figures/QMK_EC5_GATE41_SOC_SG13G2_DIESHOT.png",
+            "blueprint_path": "/docs/figures/PQMS-ODOS-MTSC-SECURITY-ROBOT-V3-BLUEPRINT.jpg",
+            "silicon": {
+                "die_um": ec5_soc["stages"]["03_openroad_fp_pdn_cts"]["die_um"],
+                "die_area_mm2": ec5_soc["stages"]["03_openroad_fp_pdn_cts"]["die_area_mm2"],
+                "core_utilization_pct": ec5_soc["stages"]["04_openroad_route_spef"]["area"]["core_utilization_pct"],
+                "total_mapped_cells": ec5_soc["stages"]["02_yosys_sg13g2_synth"]["stats"]["total_cells"],
+                "sram_macros_embedded": ec5_soc["stages"]["02_yosys_sg13g2_synth"]["stats"]["total_sram_macros"],
+                "sram_total_kb": 17,
+                "zero_lag_situational_fusion_sram_kb": 1,
+                "forensic_cosign_epoch_crl_sram_kb": 1,
+                "package_target": "QFN-88 (64 signal + 24 power/GND = 88 pins)",
+                "klayout_drc_violations": ec5_soc["klayout_sg13g2_drc"]["feol_beol_antenna_drc_violations"],
+                "netgen_lvs_mismatches": ec5_soc["netgen_transistor_lvs"]["lvs_mismatches"],
+                "typ_80mhz_setup_slack_ns": ec5_soc["stages"]["05_postroute_gate_sim_and_3corner_sta"]["corners"]["typ_1p20V_25C_80mhz_mpw_signoff"]["setup_slack_ns"],
+                "typ_80mhz_fmax_mhz": ec5_soc["stages"]["05_postroute_gate_sim_and_3corner_sta"]["corners"]["typ_1p20V_25C_80mhz_mpw_signoff"]["fmax_mhz"],
+                "typ_total_power_mw": ec5_soc["stages"]["05_postroute_gate_sim_and_3corner_sta"]["corners"]["typ_1p20V_25C_80mhz_mpw_signoff"]["power_vcd"]["total_power_mw"],
+                "fast_m40c_hold_slack_ns": ec5_soc["stages"]["05_postroute_gate_sim_and_3corner_sta"]["corners"]["fast_1p32V_m40C_hold_signoff"]["hold_slack_ns"],
+                "orbital_50mhz_125c_fmax_mhz": ec5_soc["stages"]["05_postroute_gate_sim_and_3corner_sta"]["corners"]["slow_1p08V_125C_50mhz_orbital"]["fmax_mhz"],
+                "postroute_gate_checks_passed": ec5_soc["stages"]["05_postroute_gate_sim_and_3corner_sta"]["postroute_gate_checks_passed"],
+                "linux_6_6_68_suites_passed": ec5_lnx["userland_suites_passed"],
+                "linux_6_6_68_suites_total": ec5_lnx["userland_suites_total"],
+                "lean4_gate41_theorems": 16,
+                "lean4_repo_total_theorems": 117,
+                "pcp_v2_5_frame_bytes": 160,
+                "gds_sha256": ec5_soc["gdsii_streamout"]["gds_sha256"],
+            },
+            "regime_3c": {
+                "total_episodes": ec5_r3c["total_monte_carlo_episodes"],
+                "worst_case_async_pin_max_ns": ec5_r3c["timing_separation_audit"]["worst_case_async_3cycle_plus_pad_pin_max_ns"],
+                "mech_brake_mean_ms": ec5_r3c["timing_separation_audit"]["electromechanical_gripper_release_mean_ms"],
+                "on_scene_orientation_lag_ms": ec5_r3c["worlds"]["W4_brawl_zero_lag_prearrival_tele_sovereignty"]["max_on_scene_orientation_lag_ms"],
+                "passed": ec5_r3c["passed"],
             },
         },
         "rtl_v20_alpha": {

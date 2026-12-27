@@ -47,6 +47,7 @@ const CityCorridorSimulator = () => {
   const [ec3ChainTag, setEc3ChainTag] = useState<number>(0x38c0ec30);
   const [ec3LastEvent, setEc3LastEvent] = useState<string>('BOOT: DOM_SIDEWALK_HUMANOID (E<=0x0380, T<=1800, r_FTB=0.85 m)');
   const [ec4Scenario, setEc4Scenario] = useState<number>(0);
+  const [ec5Scenario, setEc5Scenario] = useState<number>(0);
 
   const EC3_PROFILES = [
     { id: 0, code: '00', name: 'Sidewalk Humanoid (ETH Regime 3A)', eHex: '0x0380', eDec: 896, tMax: 1800, rcfMin: 0.9500, rFtb: '0.85 m' },
@@ -725,6 +726,116 @@ const CityCorridorSimulator = () => {
             </div>
             <div className="text-[11px] text-slate-300 pt-1 border-t border-slate-800">
               IHP SG13G2 (130 nm): {s4.total_mapped_cells.toLocaleString()} cells · {s4.sram_macros_embedded} SRAMs ({s4.sram_total_kb} KB, 2 KB Dual-Bank 128b Keyring) · 80 MHz MPW (+{s4.typ_80mhz_setup_slack_ns} ns Setup, {s4.typ_80mhz_fmax_mhz} MHz f_max, {s4.typ_total_power_mw} mW) · -40°C Hold +{s4.fast_m40c_hold_slack_ns} ns (&gt;=+0.120 ns) · +125°C Orbital {s4.orbital_50mhz_125c_fmax_mhz} MHz · Linux 6.6.68 {s4.linux_6_6_68_suites_passed}/{s4.linux_6_6_68_suites_total} · Lean4 {s4.lean4_gate40_theorems}/19 ({s4.lean4_repo_total_theorems} total) · Regime 3B {ec4.regime_3b.total_episodes} ep · {s4.pcp_v2_4_frame_bytes}B PCP-V2.4
+            </div>
+          </div>
+        );
+      })()}
+      {(() => {
+        const ec5 = (telemetry as Record<string, unknown>).gate_41_chip_ec5 as {
+          silicon: {
+            total_mapped_cells: number;
+            sram_macros_embedded: number;
+            sram_total_kb: number;
+            typ_80mhz_setup_slack_ns: number;
+            typ_80mhz_fmax_mhz: number;
+            typ_total_power_mw: number;
+            fast_m40c_hold_slack_ns: number;
+            orbital_50mhz_125c_fmax_mhz: number;
+            linux_6_6_68_suites_passed: number;
+            linux_6_6_68_suites_total: number;
+            lean4_gate41_theorems: number;
+            lean4_repo_total_theorems: number;
+            pcp_v2_5_frame_bytes: number;
+          };
+          regime_3c: {
+            total_episodes: number;
+            worst_case_async_pin_max_ns: number;
+            mech_brake_mean_ms: number;
+            on_scene_orientation_lag_ms: number;
+          };
+        } | undefined;
+        if (!ec5) return null;
+        const s5 = ec5.silicon;
+        const V3_SCENARIOS = [
+          {
+            id: 0,
+            label: '1. School Forecourt (PROFILE_SCHOOL_CARE)',
+            torque: '0.0 N·m ACTIVE GRASP · BODY SHIELD',
+            command: 'V2-COPROC-A Monotonic Cap',
+            verdict: 'T1/T8 SCHOOL_CARE: Active person-grasp hard-clamped to 0.0 N·m · Calm non-intimidating spatial interposition',
+          },
+          {
+            id: 1,
+            label: '2. 2nd-Div Derby Pyro Smoke (EPISTEMIC)',
+            torque: '0.0 N·m ON RADAR MISMATCH · <=48 W',
+            command: 'mmWave + Sole Coherence Gate',
+            verdict: 'T2/T3 DERBY_BUFFER: Optical vs. mmWave/Sole mismatch zeroes person-grasp (0 smoke mis-IDs) · ISO/TS 15066 power-flux bound',
+          },
+          {
+            id: 2,
+            label: '3. Shoplifter § 242 StGB (4-Stage Escort)',
+            torque: '0.0 N·m HARD-CLAMPED · 0 RFID INJURY',
+            command: '0xEC51 SHADOW_ESCORT_HANDOFF',
+            verdict: 'T12 SHOPLIFTER: 0.0 N·m contact (protects minors & false RFID alarms) · Live Tele-Sovereignty + Multi-V2 Shadow-Escort to exit police',
+          },
+          {
+            id: 3,
+            label: '4. Brawl § 32/252 (SRAM #9 Zero-Lag)',
+            torque: 'MOVING SOFT-CORDON · 0.0 s ARRIVAL LAG',
+            command: '0xEC52 Fusion + Echelon-D Pre-Alert',
+            verdict: 'T11/T13/T14 BRAWL: En-route Multi-V2 fusion (0.0 ms orientation lag) + Multi-V2 Soft-Cordon · Art. 104 GG autonomous arrest -> SIGSEGV',
+          },
+          {
+            id: 4,
+            label: '5. Zero Override & Zero Kill-Switch',
+            torque: 'ARM FAULT -> 0 N·m · STANCE 100% ON',
+            command: 'Fail-Operational Split-Bus',
+            verdict: `T4/T9/T10 EU 2023/1230 1.2.4.3a: Unlawful override or Not-Aus -> 0-cyc SIGSEGV + Refusal Attest · <=${ec5.regime_3c.worst_case_async_pin_max_ns} ns async pin`,
+          },
+          {
+            id: 5,
+            label: '6. SRAM #10 Epoch-CRL & Peer Quarantine',
+            torque: 'REVOKED KEY BLOCKED · SELF_RELIEVE',
+            command: '0xEC53 Multi-View Co-Sign + CRL',
+            verdict: 'T6/T7/T15/T16 VAULT: Judge CRL vetoes compromised key · Faulty V2 isolated via CRL + SELF_RELIEVE · All 10 SRAM BIST ports locked low',
+          },
+        ];
+        const cur5 = V3_SCENARIOS[ec5Scenario] ?? V3_SCENARIOS[0];
+        return (
+          <div className="mt-4 rounded-lg border border-teal-500/40 bg-slate-950/90 p-4 space-y-3 text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div className="text-teal-300 font-bold">
+                GATE 41 — CHIP EC5 (`QMK-INVESTIGATOR-COMMAND-SOC-V5` · V3 Investigator + Dual-V2 Coproc · 10-SRAM 17 KB)
+              </div>
+              <div className="text-cyan-300">
+                Overrides / Kill-Switch: <strong>0 (FAIL-OPERATIONAL)</strong> · Arrival Lag: <strong>0.0 s</strong>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+              {V3_SCENARIOS.map((sc) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  onClick={() => setEc5Scenario(sc.id)}
+                  className={`text-left px-2.5 py-1.5 rounded border transition ${
+                    ec5Scenario === sc.id
+                      ? 'border-teal-400 bg-teal-950/50 text-teal-200'
+                      : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600'
+                  }`}
+                >
+                  {sc.label}
+                </button>
+              ))}
+            </div>
+            <div className="rounded border border-slate-800 bg-slate-900/90 p-2.5 space-y-1">
+              <div className="flex flex-wrap justify-between gap-2 text-cyan-200">
+                <span>Constitutional Envelope: <strong>{cur5.torque}</strong></span>
+                <span>V3 Command / Co-Sign Channel: <strong>{cur5.command}</strong></span>
+              </div>
+              <div className="text-teal-200">{cur5.verdict}</div>
+            </div>
+            <div className="text-[11px] text-slate-300 pt-1 border-t border-slate-800">
+              IHP SG13G2 (130 nm): {s5.total_mapped_cells.toLocaleString()} cells · {s5.sram_macros_embedded} SRAMs ({s5.sram_total_kb} KB: SRAM#9 Zero-Lag Fusion + SRAM#10 Forensic Co-Sign/CRL) · 80 MHz MPW (+{s5.typ_80mhz_setup_slack_ns} ns Setup, {s5.typ_80mhz_fmax_mhz} MHz f_max, {s5.typ_total_power_mw} mW) · -40°C Hold +{s5.fast_m40c_hold_slack_ns} ns (&gt;=+0.120 ns) · +125°C Orbital {s5.orbital_50mhz_125c_fmax_mhz} MHz · Linux 6.6.68 {s5.linux_6_6_68_suites_passed}/{s5.linux_6_6_68_suites_total} · Lean4 {s5.lean4_gate41_theorems}/16 ({s5.lean4_repo_total_theorems} total) · Regime 3C {ec5.regime_3c.total_episodes} ep · {s5.pcp_v2_5_frame_bytes}B PCP-V2.5
             </div>
           </div>
         );

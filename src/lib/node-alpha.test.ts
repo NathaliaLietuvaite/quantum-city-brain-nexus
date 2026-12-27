@@ -205,7 +205,7 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     const colab = telemetry.colab_mod142_portable_rtl;
     assert.equal(
       telemetry.golden_seals.colab_mod142_notebook_sha256,
-      '05495769abe93057bd729a232aacda831c502b0135d756e20bc7f4288a4bd6a7',
+      '6515aae479628ddcaf3a1170a3aa5477b8b2fb2fdb92d068c640c61354b22b46',
     );
     assert.equal(colab.notebook_sha256, telemetry.golden_seals.colab_mod142_notebook_sha256);
     assert.equal(colab.golden_checksums_verified, 9);
@@ -526,5 +526,28 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     assert.equal(ec4.silicon.pcp_v2_4_frame_bytes, 128);
     assert.equal(ec4.regime_3b.passed, true);
     assert.equal(ec4.regime_3b.total_episodes, 2400);
+  });
+
+  test('Gate 41 Chip EC5 (QMK-INVESTIGATOR-COMMAND-SOC-V5) 10-SRAM V3 Investigator, Dual-V2 Coproc & Shoplifter/Brawl telemetry is sealed', () => {
+    const ec5 = (telemetry as Record<string, any>).gate_41_chip_ec5;
+    assert.equal(ec5.passed, true);
+    assert.equal(ec5.sync_id, 'SYNC-57');
+    assert.equal(ec5.bus_trap_mechanism, 'slverr_sigsegv_scause7');
+    assert.equal(ec5.q4_unprovoked_multiday_retention_days, 0);
+    assert.equal(ec5.zero_upward_override, true);
+    assert.equal(ec5.zero_external_kill_switch_fail_op, true);
+    assert.equal(ec5.silicon.sram_macros_embedded, 10);
+    assert.equal(ec5.silicon.sram_total_kb, 17);
+    assert.equal(ec5.silicon.klayout_drc_violations, 0);
+    assert.equal(ec5.silicon.netgen_lvs_mismatches, 0);
+    assert.equal(ec5.silicon.fast_m40c_hold_slack_ns >= 0.12, true);
+    assert.equal(ec5.silicon.linux_6_6_68_suites_passed, 26);
+    assert.equal(ec5.silicon.lean4_gate41_theorems, 16);
+    assert.equal(ec5.silicon.lean4_repo_total_theorems, 117);
+    assert.equal(ec5.silicon.pcp_v2_5_frame_bytes, 160);
+    assert.equal(ec5.regime_3c.passed, true);
+    assert.equal(ec5.regime_3c.total_episodes, 3000);
+    assert.equal(ec5.regime_3c.worst_case_async_pin_max_ns <= 42.0, true);
+    assert.equal(ec5.regime_3c.on_scene_orientation_lag_ms, 0.0);
   });
 });

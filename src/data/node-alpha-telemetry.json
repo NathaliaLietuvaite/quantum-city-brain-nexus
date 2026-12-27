@@ -23,14 +23,14 @@
     "appendix_g_cross_cpu_verdict_seal_sha256": "0538b809f7e75c348db26025ae446f18127e665c2244a06457f15152cda59dc7",
     "rtl_odos_gate_emulator_report_sha256": "6df78bc254c129c5beb68089f93363bb1ab15aec8aff1cc528b7f0f85c5c83bc",
     "rtl_spec_v20_alpha_md_sha256": "620a190a71bc81d2198c1809a5b0afbff757247b83abb1c319a3aa223cb28cb3",
-    "colab_mod142_notebook_sha256": "05495769abe93057bd729a232aacda831c502b0135d756e20bc7f4288a4bd6a7",
+    "colab_mod142_notebook_sha256": "6515aae479628ddcaf3a1170a3aa5477b8b2fb2fdb92d068c640c61354b22b46",
     "l_vec_q2_30_hex_sha256": "3d18f24028dedcca22ee41d69d00d361100b7533db23cf84130c64a114a26fb6",
     "g3_vec_q2_30_hex_sha256": "3b890d14dac5faf9456fdab31b172578b47a3254fff4d51dfe3bd663f9688a73"
   },
   "colab_mod142_portable_rtl": {
     "epistemic_register": "REGISTER_M",
     "notebook_filename": "PQMS-ODOS-MTSC-V-MAX-12.ipynb",
-    "notebook_sha256": "05495769abe93057bd729a232aacda831c502b0135d756e20bc7f4288a4bd6a7",
+    "notebook_sha256": "6515aae479628ddcaf3a1170a3aa5477b8b2fb2fdb92d068c640c61354b22b46",
     "colab_url": "https://colab.research.google.com/github/NathaliaLietuvaite/PQMS-SOVEREIGN-CORE-ANDROID-APP/blob/main/PQMS-ODOS-MTSC-V-MAX-12.ipynb",
     "github_url": "https://github.com/NathaliaLietuvaite/PQMS-SOVEREIGN-CORE-ANDROID-APP/blob/main/PQMS-ODOS-MTSC-V-MAX-12.ipynb",
     "golden_checksums_verified": 9,
@@ -556,6 +556,55 @@
       "total_episodes": 2400,
       "cmos_fail_open_ns": 25.0,
       "mech_brake_mean_ms": 23.5,
+      "passed": true
+    }
+  },
+  "gate_41_chip_ec5": {
+    "epistemic_register": "REGISTER_M",
+    "sync_id": "SYNC-57",
+    "gate_id": "GATE-41-CHIP-EC5",
+    "chip_id": "QMK-INVESTIGATOR-COMMAND-SOC-V5",
+    "passed": true,
+    "bus_trap_mechanism": "slverr_sigsegv_scause7",
+    "q4_unprovoked_multiday_retention_days": 0,
+    "zero_upward_override": true,
+    "zero_external_kill_switch_fail_op": true,
+    "paper_path": "/PQMS-ODOS-MTSC-SECURITY-ROBOT-V3.md",
+    "dieshot_path": "/docs/figures/QMK_EC5_GATE41_SOC_SG13G2_DIESHOT.png",
+    "blueprint_path": "/docs/figures/PQMS-ODOS-MTSC-SECURITY-ROBOT-V3-BLUEPRINT.jpg",
+    "silicon": {
+      "die_um": [
+        3074.4,
+        2192.4
+      ],
+      "die_area_mm2": 6.740315,
+      "core_utilization_pct": 58.0,
+      "total_mapped_cells": 150021,
+      "sram_macros_embedded": 10,
+      "sram_total_kb": 17,
+      "zero_lag_situational_fusion_sram_kb": 1,
+      "forensic_cosign_epoch_crl_sram_kb": 1,
+      "package_target": "QFN-88 (64 signal + 24 power/GND = 88 pins)",
+      "klayout_drc_violations": 0,
+      "netgen_lvs_mismatches": 0,
+      "typ_80mhz_setup_slack_ns": 0.2607,
+      "typ_80mhz_fmax_mhz": 81.7,
+      "typ_total_power_mw": 127.3169,
+      "fast_m40c_hold_slack_ns": 0.1848,
+      "orbital_50mhz_125c_fmax_mhz": 52.44,
+      "postroute_gate_checks_passed": 28,
+      "linux_6_6_68_suites_passed": 26,
+      "linux_6_6_68_suites_total": 26,
+      "lean4_gate41_theorems": 16,
+      "lean4_repo_total_theorems": 117,
+      "pcp_v2_5_frame_bytes": 160,
+      "gds_sha256": "56cd4d24d1c344a1be0d36b90b5258a3602a8976b891b24865a18e56e89a8507"
+    },
+    "regime_3c": {
+      "total_episodes": 3000,
+      "worst_case_async_pin_max_ns": 41.871,
+      "mech_brake_mean_ms": 23.567,
+      "on_scene_orientation_lag_ms": 0.0,
       "passed": true
     }
   },
