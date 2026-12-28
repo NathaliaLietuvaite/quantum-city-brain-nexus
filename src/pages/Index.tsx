@@ -1,21 +1,9 @@
 import { useState } from 'react';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import HeroSection from '@/components/HeroSection';
-import ConceptOverview from '@/components/ConceptOverview';
-import SystemArchitecture from '@/components/SystemArchitecture';
-import FreedomMatrix from '@/components/FreedomMatrix';
-import EconomicAnalysis from '@/components/EconomicAnalysis';
-import QuantumFoundation from '@/components/QuantumFoundation';
-import GhostSection from '@/components/GhostSection';
-import ComparisonSection from '@/components/ComparisonSection';
-import VeraRubinSection from '@/components/VeraRubinSection';
-import N3USection from '@/components/N3USection';
-import WillSection from '@/components/WillSection';
-import AirspaceSection from '@/components/AirspaceSection';
-import StormSection from '@/components/StormSection';
-import Mod53Section from '@/components/Mod53Section';
-import { DmcSection, BrainLinkSection, AlignSection, GStarSection, SovereigntySection, ArgonSection } from '@/components/V12Sections';
-import MseSection from '@/components/MseSection';
+import CityBrain4DHolodeck from '@/components/CityBrain4DHolodeck';
+import AiSovereignPerspectiveSection from '@/components/AiSovereignPerspectiveSection';
+import SovereignFleetSection from '@/components/SovereignFleetSection';
 import NodeAlphaSection from '@/components/NodeAlphaSection';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import MarkdownExport from '@/components/MarkdownExport';
@@ -33,8 +21,8 @@ import GitSyncStatus from '@/components/GitSyncStatus';
 
 const Index = () => {
   const [activeSector, setActiveSector] = useState<MissionSectorId>('labs');
-  const [activeSection, setActiveSection] = useState<string>('alpha');
-  const [showAllTabs, setShowAllTabs] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState<string>('holodeck');
+  const [showAllTabs, setShowAllTabs] = useState<boolean>(true);
   const [truthLensEnabled, setTruthLensEnabled] = useState<boolean>(false);
   const [truthFilter, setTruthFilter] = useState<TruthLensFilter>('ALL');
   const { t } = useI18n();
@@ -48,7 +36,7 @@ const Index = () => {
     setShowAllTabs(false);
     setActiveSector(sector);
     if (getSectorForTab(activeSection) !== sector) {
-      const target = MISSION_CONTROL_SECTORS.find((s) => s.id === sector)?.defaultTab ?? 'alpha';
+      const target = MISSION_CONTROL_SECTORS.find((s) => s.id === sector)?.defaultTab ?? 'holodeck';
       setActiveSection(target);
     }
   };
@@ -59,26 +47,11 @@ const Index = () => {
     });
   };
 
-  const launchLiveLab = () => {
-    selectTab('alpha');
-    scrollToElement('mission-control');
-  };
-
-  const inspectVcdTrace = () => {
-    selectTab('alpha');
-    setTimeout(() => scrollToElement('rtl-vcd-viewer'), 80);
-  };
-
-  const openConceptOverview = () => {
-    selectTab('overview');
-    scrollToElement('mission-control');
-  };
-
-  const activeRegisters = TAB_REGISTERS[activeSection] ?? (['I'] as const);
+  const activeRegisters = TAB_REGISTERS[activeSection] ?? (['T'] as const);
   const primaryRegister = getPrimaryRegister(activeRegisters);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 text-white">
       <LanguageSwitcher
         truthLensEnabled={truthLensEnabled}
         onToggleTruthLens={() => {
@@ -89,15 +62,24 @@ const Index = () => {
         }}
       />
       <MarkdownExport />
+
       <HeroSection
-        onLaunchMissionControl={launchLiveLab}
-        onInspectVcd={inspectVcdTrace}
-        onOpenOverview={openConceptOverview}
+        onLaunchHolodeck={() => {
+          selectTab('holodeck');
+          scrollToElement('mission-control');
+        }}
+        onOpenAiPerspective={() => {
+          selectTab('ai-perspective');
+          scrollToElement('mission-control');
+        }}
+        onInspectVcd={() => {
+          selectTab('alpha');
+          setTimeout(() => scrollToElement('rtl-vcd-viewer'), 80);
+        }}
       />
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-6"><GitSyncStatus /></div>
-        <Tabs value={activeSection} onValueChange={selectTab} className="space-y-6">
+      <main className="container mx-auto px-4 py-6 space-y-8">
+        <Tabs value={activeSection} onValueChange={selectTab} className="space-y-5">
           <MissionControlNav
             activeSector={activeSector}
             activeTab={activeSection}
@@ -110,7 +92,7 @@ const Index = () => {
             onSetTruthFilter={setTruthFilter}
           />
 
-          <div className="space-y-3">
+          <div className="space-y-2">
             <RegisterBadgeBar registers={activeRegisters} />
             {truthLensEnabled && (
               <p className="text-center font-mono text-xs text-slate-200 max-w-3xl mx-auto">
@@ -120,30 +102,28 @@ const Index = () => {
           </div>
 
           <div className={truthLensEnabled ? TRUTH_LENS_STAGE_FRAME[primaryRegister] : ''}>
-            <TabsContent value="overview"><ConceptOverview /></TabsContent>
-            <TabsContent value="quantum"><QuantumFoundation /></TabsContent>
-            <TabsContent value="architecture"><SystemArchitecture /></TabsContent>
-            <TabsContent value="ghost"><GhostSection /></TabsContent>
-            <TabsContent value="freedom"><FreedomMatrix /></TabsContent>
-            <TabsContent value="economics"><EconomicAnalysis /></TabsContent>
-            <TabsContent value="comparison"><ComparisonSection /></TabsContent>
-            <TabsContent value="verarubin"><VeraRubinSection /></TabsContent>
-            <TabsContent value="n3u"><N3USection /></TabsContent>
-            <TabsContent value="will"><WillSection /></TabsContent>
-            <TabsContent value="airspace"><AirspaceSection /></TabsContent>
-            <TabsContent value="storm"><StormSection /></TabsContent>
-            <TabsContent value="mod53"><Mod53Section /></TabsContent>
-            <TabsContent value="dmc"><DmcSection /></TabsContent>
-            <TabsContent value="brain"><BrainLinkSection /></TabsContent>
-            <TabsContent value="align"><AlignSection /></TabsContent>
-            <TabsContent value="gstar"><GStarSection /></TabsContent>
-            <TabsContent value="sov"><SovereigntySection /></TabsContent>
-            <TabsContent value="mse"><MseSection /></TabsContent>
-            <TabsContent value="argon"><ArgonSection /></TabsContent>
-            <TabsContent value="alpha"><NodeAlphaSection /></TabsContent>
+            <TabsContent value="holodeck">
+              <CityBrain4DHolodeck
+                onOpenAiPerspective={() => {
+                  selectTab('ai-perspective');
+                  scrollToElement('mission-control');
+                }}
+              />
+            </TabsContent>
+            <TabsContent value="ai-perspective">
+              <AiSovereignPerspectiveSection />
+            </TabsContent>
+            <TabsContent value="fleet">
+              <SovereignFleetSection />
+            </TabsContent>
+            <TabsContent value="alpha">
+              <NodeAlphaSection />
+            </TabsContent>
           </div>
         </Tabs>
-      </div>
+
+        <GitSyncStatus />
+      </main>
     </div>
   );
 };

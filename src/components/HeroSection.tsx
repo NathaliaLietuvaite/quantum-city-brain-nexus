@@ -1,26 +1,18 @@
 import { motion } from 'framer-motion';
-import { Car, Brain, Zap, ExternalLink, Ghost, Cpu, Activity, Compass } from 'lucide-react';
+import { Activity, Brain, Cpu, ExternalLink, Layers, ShieldCheck, Sparkles } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 
-const DETERMINISTIC_PARTICLES = Array.from({ length: 15 }, (_, i) => ({
-  id: i,
-  left: `${((i * 37 + 11) % 96) + 2}%`,
-  top: `${((i * 53 + 7) % 92) + 4}%`,
-  duration: 4.2 + (i % 5) * 0.65,
-  delay: (i % 6) * 0.45,
-}));
-
 interface HeroSectionProps {
-  onLaunchMissionControl?: () => void;
+  onLaunchHolodeck?: () => void;
+  onOpenAiPerspective?: () => void;
   onInspectVcd?: () => void;
-  onOpenOverview?: () => void;
 }
 
-const HeroSection = ({ onLaunchMissionControl, onInspectVcd, onOpenOverview }: HeroSectionProps) => {
+const HeroSection = ({ onLaunchHolodeck, onOpenAiPerspective, onInspectVcd }: HeroSectionProps) => {
   const { t } = useI18n();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative pt-16 pb-10 md:pt-20 md:pb-12 overflow-hidden border-b border-cyan-400/20">
       <div className="absolute inset-0">
         <video
           autoPlay
@@ -28,111 +20,90 @@ const HeroSection = ({ onLaunchMissionControl, onInspectVcd, onOpenOverview }: H
           loop
           playsInline
           preload="metadata"
-          className="w-full h-full object-cover opacity-20"
+          className="w-full h-full object-cover opacity-15"
           src="/PQMS_V12M.mp4"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-blue-900/80 to-slate-900/90" />
-      </div>
-
-      <div className="absolute inset-0">
-        {DETERMINISTIC_PARTICLES.map((p) => (
-          <motion.div
-            key={p.id}
-            className="absolute w-2 h-2 bg-cyan-400 rounded-full opacity-40"
-            animate={{ x: [0, 80, 0], y: [0, -80, 0], opacity: [0.3, 0.8, 0.3] }}
-            transition={{ duration: p.duration, repeat: Infinity, delay: p.delay }}
-            style={{ left: p.left, top: p.top }}
-          />
-        ))}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-blue-950/85 to-slate-950" />
       </div>
 
       <div className="relative z-10 container mx-auto px-4 text-center">
-        <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="space-y-8">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2, duration: 0.6 }} className="mb-8">
-            <div className="inline-flex items-center space-x-2 bg-cyan-600/20 backdrop-blur-md border border-cyan-400/30 rounded-full px-6 py-3">
-              <Ghost className="w-5 h-5 text-cyan-300" />
-              <span className="text-cyan-100 text-sm">{t('hero.badge')}</span>
-              <a href="https://github.com/NathaliaLietuvaite/Quantenkommunikation" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-1 text-cyan-200 hover:text-white transition-colors">
-                <ExternalLink className="w-4 h-4" />
-                <span className="text-xs">{t('hero.github')}</span>
-              </a>
-            </div>
-          </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          className="space-y-5 max-w-5xl mx-auto"
+        >
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 bg-cyan-500/15 backdrop-blur-md border border-cyan-400/35 rounded-full px-4 py-1.5">
+            <ShieldCheck className="w-4 h-4 text-emerald-300" />
+            <span className="text-cyan-100 font-mono text-xs">{t('hero.badge')}</span>
+            <a
+              href="https://github.com/NathaliaLietuvaite/quantum-city-brain-nexus"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-cyan-300 hover:text-white transition-colors font-mono text-xs"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>{t('hero.github')}</span>
+            </a>
+          </div>
 
-          <h1 className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-cyan-400 via-blue-300 to-purple-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-emerald-200 to-sky-400 bg-clip-text text-transparent">
             {t('hero.title')}
           </h1>
 
-          <p className="text-lg md:text-xl text-gray-200 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-sm md:text-base text-slate-200 max-w-4xl mx-auto leading-relaxed">
             {t('hero.subtitle')}
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4 mt-8">
-            <motion.div whileHover={{ scale: 1.05 }} className="flex items-center space-x-2 bg-cyan-600/20 backdrop-blur-md border border-cyan-400/30 rounded-lg px-6 py-3">
-              <Car className="w-6 h-6 text-cyan-300" />
-              <span className="text-cyan-100">{t('hero.tag1')}</span>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.05 }} className="flex items-center space-x-2 bg-blue-600/20 backdrop-blur-md border border-blue-400/30 rounded-lg px-6 py-3">
-              <Brain className="w-6 h-6 text-blue-300" />
-              <span className="text-blue-100">{t('hero.tag2')}</span>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.05 }} className="flex items-center space-x-2 bg-purple-600/20 backdrop-blur-md border border-purple-400/30 rounded-lg px-6 py-3">
-              <Zap className="w-6 h-6 text-purple-300" />
-              <span className="text-purple-100">{t('hero.tag3')}</span>
-            </motion.div>
+          {/* 3 Compact Sovereign Pillars + Key Hardware Numbers */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-1">
+            <div className="rounded-xl border border-cyan-400/25 bg-slate-950/70 px-4 py-2.5">
+              <div className="text-xl font-bold font-mono text-cyan-300">{t('hero.stat1.value')}</div>
+              <div className="text-xs text-slate-300">{t('hero.stat1.label')}</div>
+            </div>
+            <div className="rounded-xl border border-emerald-400/25 bg-slate-950/70 px-4 py-2.5">
+              <div className="text-xl font-bold font-mono text-emerald-300">{t('hero.stat2.value')}</div>
+              <div className="text-xs text-slate-300">{t('hero.stat2.label')}</div>
+            </div>
+            <div className="rounded-xl border border-violet-400/25 bg-slate-950/70 px-4 py-2.5">
+              <div className="text-xl font-bold font-mono text-violet-300">{t('hero.stat3.value')}</div>
+              <div className="text-xs text-slate-300">{t('hero.stat3.label')}</div>
+            </div>
           </div>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 0.8 }} className="mt-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-4xl mx-auto">
-              <div className="space-y-2">
-                <div className="text-3xl font-bold text-cyan-400">{t('hero.stat1.value')}</div>
-                <div className="text-gray-300">{t('hero.stat1.label')}</div>
-              </div>
-              <div className="space-y-2">
-                <div className="text-3xl font-bold text-blue-400">{t('hero.stat2.value')}</div>
-                <div className="text-gray-300">{t('hero.stat2.label')}</div>
-              </div>
-              <div className="space-y-2">
-                <div className="text-3xl font-bold text-purple-400">{t('hero.stat3.value')}</div>
-                <div className="text-gray-300">{t('hero.stat3.label')}</div>
-              </div>
-            </div>
-
-            {(onLaunchMissionControl || onInspectVcd || onOpenOverview) && (
-              <div className="flex flex-wrap justify-center gap-3 mt-10">
-                {onLaunchMissionControl && (
-                  <button
-                    type="button"
-                    onClick={onLaunchMissionControl}
-                    className="inline-flex items-center gap-2 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-6 py-3 text-sm shadow-lg shadow-cyan-500/30 transition"
-                  >
-                    <Cpu className="w-4 h-4" />
-                    <span>{t('mc.hero.launchLab')}</span>
-                  </button>
-                )}
-                {onInspectVcd && (
-                  <button
-                    type="button"
-                    onClick={onInspectVcd}
-                    className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-100 font-semibold px-5 py-3 text-sm backdrop-blur-md transition"
-                  >
-                    <Activity className="w-4 h-4 text-emerald-300" />
-                    <span>{t('mc.hero.openVcd')}</span>
-                  </button>
-                )}
-                {onOpenOverview && (
-                  <button
-                    type="button"
-                    onClick={onOpenOverview}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 text-slate-100 font-medium px-5 py-3 text-sm backdrop-blur-md transition"
-                  >
-                    <Compass className="w-4 h-4 text-cyan-300" />
-                    <span>{t('mc.hero.openOverview')}</span>
-                  </button>
-                )}
-              </div>
+          {/* Direct Action Bar */}
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            {onLaunchHolodeck && (
+              <button
+                type="button"
+                onClick={onLaunchHolodeck}
+                className="inline-flex items-center gap-2 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold px-5 py-2.5 text-xs md:text-sm shadow-lg shadow-cyan-500/30 transition"
+              >
+                <Layers className="w-4 h-4" />
+                <span>{t('mc.hero.launchLab')}</span>
+              </button>
             )}
-          </motion.div>
+            {onOpenAiPerspective && (
+              <button
+                type="button"
+                onClick={onOpenAiPerspective}
+                className="inline-flex items-center gap-2 rounded-full border border-violet-400/55 bg-violet-500/20 hover:bg-violet-500/30 text-violet-100 font-semibold px-5 py-2.5 text-xs md:text-sm backdrop-blur-md transition"
+              >
+                <Brain className="w-4 h-4 text-violet-300" />
+                <span>{t('mc.hero.openAiPerspective')}</span>
+              </button>
+            )}
+            {onInspectVcd && (
+              <button
+                type="button"
+                onClick={onInspectVcd}
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-400/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-100 font-semibold px-5 py-2.5 text-xs md:text-sm backdrop-blur-md transition"
+              >
+                <Activity className="w-4 h-4 text-emerald-300" />
+                <span>{t('mc.hero.openVcd')}</span>
+              </button>
+            )}
+          </div>
         </motion.div>
       </div>
     </section>

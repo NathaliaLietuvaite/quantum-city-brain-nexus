@@ -26,58 +26,64 @@ export const MISSION_CONTROL_SECTORS: readonly MissionSectorMeta[] = [
     indexRoman: 'I',
     titleKey: 'mc.sector.labs.title',
     subtitleKey: 'mc.sector.labs.sub',
-    defaultTab: 'alpha',
-    accentClass: 'from-cyan-500/20 to-emerald-500/20 border-cyan-400/40',
-  },
-  {
-    id: 'evidence',
-    indexRoman: 'II',
-    titleKey: 'mc.sector.evidence.title',
-    subtitleKey: 'mc.sector.evidence.sub',
-    defaultTab: 'mod53',
-    accentClass: 'from-emerald-500/20 to-violet-500/20 border-emerald-400/40',
+    defaultTab: 'holodeck',
+    accentClass: 'from-cyan-500/25 to-emerald-500/20 border-cyan-400/50',
   },
   {
     id: 'vision',
-    indexRoman: 'III',
+    indexRoman: 'II',
     titleKey: 'mc.sector.vision.title',
     subtitleKey: 'mc.sector.vision.sub',
-    defaultTab: 'overview',
-    accentClass: 'from-blue-500/20 to-amber-500/20 border-blue-400/35',
+    defaultTab: 'ai-perspective',
+    accentClass: 'from-violet-500/25 to-cyan-500/20 border-violet-400/45',
+  },
+  {
+    id: 'evidence',
+    indexRoman: 'III',
+    titleKey: 'mc.sector.evidence.title',
+    subtitleKey: 'mc.sector.evidence.sub',
+    defaultTab: 'fleet',
+    accentClass: 'from-emerald-500/25 to-sky-500/20 border-emerald-400/45',
   },
 ] as const;
 
 /**
- * Disjoint partition of all 21 quantum-city-brain-nexus modules across the 3 Mission Control sectors.
- * Zero tabs dropped, zero duplicate IDs (enforced by unit tests).
+ * Focused post-Gate-44 Sovereign Demonstrator architecture:
+ * 4 high-signal modules partitioned cleanly across 3 sectors.
  */
 export const MISSION_CONTROL_TABS: readonly MissionTabMeta[] = [
-  // Sector I · Live Demonstrator & Silicon Labs (5 — ALL LIVE!)
-  { id: 'alpha', sector: 'labs', navKey: 'nav.alpha', registers: ['M', 'D', 'T'], simStatus: 'LIVE', simCode: 'S-01 · VCD' },
-  { id: 'airspace', sector: 'labs', navKey: 'nav.air', registers: ['D', 'T', 'I'], simStatus: 'LIVE', simCode: 'S-02' },
-  { id: 'storm', sector: 'labs', navKey: 'nav.storm', registers: ['T', 'D'], simStatus: 'LIVE', simCode: 'S-03' },
-  { id: 'argon', sector: 'labs', navKey: 'nav.argon', registers: ['M', 'D', 'T'], simStatus: 'LIVE', simCode: 'S-04' },
-  { id: 'ghost', sector: 'labs', navKey: 'nav.ghost', registers: ['D', 'T', 'I'], simStatus: 'LIVE', simCode: 'S-07' },
-
-  // Sector II · Hardware Evidence & Sovereign Governance (6)
-  { id: 'mod53', sector: 'evidence', navKey: 'nav.mod53', registers: ['M', 'D', 'T'], simStatus: 'LIVE', simCode: 'S-04' },
-  { id: 'sov', sector: 'evidence', navKey: 'nav.sov', registers: ['M', 'D', 'T'], simStatus: 'LIVE', simCode: 'S-05' },
-  { id: 'will', sector: 'evidence', navKey: 'nav.will', registers: ['M', 'T', 'I'], simStatus: 'LIVE', simCode: 'S-05' },
-  { id: 'economics', sector: 'evidence', navKey: 'nav.economics', registers: ['M', 'D', 'I'], simStatus: 'LIVE', simCode: 'S-06' },
-  { id: 'gstar', sector: 'evidence', navKey: 'nav.gstar', registers: ['T', 'D'] },
-  { id: 'architecture', sector: 'evidence', navKey: 'nav.architecture', registers: ['D', 'T'] },
-
-  // Sector III · PQMS Theory & Long-Term Vision (10)
-  { id: 'overview', sector: 'vision', navKey: 'nav.overview', registers: ['I', 'D'] },
-  { id: 'quantum', sector: 'vision', navKey: 'nav.quantum', registers: ['T', 'I'] },
-  { id: 'freedom', sector: 'vision', navKey: 'nav.freedom', registers: ['I'] },
-  { id: 'comparison', sector: 'vision', navKey: 'nav.comparison', registers: ['D', 'I'] },
-  { id: 'verarubin', sector: 'vision', navKey: 'nav.verarubin', registers: ['D', 'I'] },
-  { id: 'n3u', sector: 'vision', navKey: 'nav.n3u', registers: ['T', 'I'] },
-  { id: 'dmc', sector: 'vision', navKey: 'nav.dmc', registers: ['T', 'I'] },
-  { id: 'brain', sector: 'vision', navKey: 'nav.brain', registers: ['I'] },
-  { id: 'align', sector: 'vision', navKey: 'nav.align', registers: ['T', 'I'] },
-  { id: 'mse', sector: 'vision', navKey: 'nav.mse', registers: ['T', 'I'] },
+  {
+    id: 'holodeck',
+    sector: 'labs',
+    navKey: 'nav.holodeck',
+    registers: ['T', 'D', 'M'],
+    simStatus: 'LIVE',
+    simCode: '4D · WEBGL · L3',
+  },
+  {
+    id: 'ai-perspective',
+    sector: 'vision',
+    navKey: 'nav.aiPerspective',
+    registers: ['T', 'D', 'I'],
+    simStatus: 'LIVE',
+    simCode: 'LEAN 4 · LLMS.TXT',
+  },
+  {
+    id: 'fleet',
+    sector: 'evidence',
+    navKey: 'nav.fleet',
+    registers: ['M', 'D', 'T'],
+    simStatus: 'LIVE',
+    simCode: 'V3 · V4 · V5 · V4.6',
+  },
+  {
+    id: 'alpha',
+    sector: 'evidence',
+    navKey: 'nav.alpha',
+    registers: ['M', 'D', 'T'],
+    simStatus: 'LIVE',
+    simCode: 'Q2.30 · VCD',
+  },
 ] as const;
 
 export const TAB_META_BY_ID: Readonly<Record<string, MissionTabMeta>> = Object.fromEntries(

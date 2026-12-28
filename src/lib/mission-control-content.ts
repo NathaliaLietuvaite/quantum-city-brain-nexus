@@ -1,32 +1,32 @@
 import type { Language } from './i18n';
 
 const en = {
-  // Hero Mission Control CTAs
-  'mc.hero.launchLab': 'Launch Mission Control · Live Q2.30 RTL Lab',
-  'mc.hero.openVcd': 'Inspect Verilator 5.055 VCD Trace',
-  'mc.hero.openOverview': 'Concept Overview',
+  // Hero CTAs
+  'mc.hero.launchLab': 'Enter 4D City-Brain Holodeck',
+  'mc.hero.openAiPerspective': 'AI Sovereign Perspective & Lean 4 Proofs',
+  'mc.hero.openVcd': 'Silicon & Verilator 5.055 VCD Lab',
 
   // Mission Control Shell
-  'mc.badge': 'PQMS / V-MAX-12 · MISSION CONTROL',
-  'mc.title': 'Quantum City-Brain · Executable Mission Control',
+  'mc.badge': 'PQMS · ODOS · MTSC · SYNC-60 FLAGSHIP DEMONSTRATOR',
+  'mc.title': 'Sovereign 4D City-Brain & AI Embodiment Control Deck',
   'mc.subtitle':
-    'Structured 3-sector command deck replacing the 21-tab wall: jump straight into live Q2.30 silicon simulation, inspect sealed REGISTER_M measurements, or explore the full PQMS vision without losing a single module.',
-  'mc.showAll': 'All 21 Modules',
-  'mc.showSector': 'Sector View',
+    'Focused post-Gate-44 architecture: experience DOLPHIN-V4.6, Security Robot V3 (Chip EC5), Universal Robot V4, First Responder V5, and 1-Cycle L3/WORM-V3 hardware sluices live in 4D — paired with formal proofs written directly for AI systems and engineering auditors.',
+  'mc.showAll': 'All 4 Views',
+  'mc.showSector': 'By Pillar',
   'mc.liveBadge': 'LIVE',
-  'mc.nextBadge': 'ROADMAP',
-  'mc.telemetry.sync': 'SYNC-22 Sealed',
-  'mc.telemetry.rtl': '130nm V4.0-GDSII · 200 cyc · 1.921 µs · 34.06 nJ/tx',
-  'mc.telemetry.l2': 'L2 Enclave · 499.30 GB/s (1.852×)',
-  'mc.telemetry.tests': 'Tests · 91 Py/RTL · 30 Kt · 10/10 OP · ML-DSA-65',
+  'mc.nextBadge': 'SPEC',
+  'mc.telemetry.sync': 'SYNC-60 · Gate 44 Sealed',
+  'mc.telemetry.rtl': '1-Cycle L3 (10 ns) · Chip EC5 130nm 0-DRC/0-LVS',
+  'mc.telemetry.l2': 'V5 Soft-Tissue 0.0 N Spike · SS6 Safe / SS8 L3-Veto',
+  'mc.telemetry.tests': '148+ Lean 4.37.1 Proofs (0 sorry) · WORM-V3 SHA-256',
 
   // 3 Sectors
-  'mc.sector.labs.title': 'Live Demonstrator & Labs',
-  'mc.sector.labs.sub': 'Bit-exact Q2.30 RTL core, VCD logic analyzer & upcoming interactive simulators',
-  'mc.sector.evidence.title': 'Hardware Evidence & Governance',
-  'mc.sector.evidence.sub': 'Measured silicon benchmarks, KL/F-01 probes, HWiNFO64 power & ODOS layers',
-  'mc.sector.vision.title': 'PQMS Theory & Vision Archive',
-  'mc.sector.vision.sub': 'Complete conceptual architecture, Ghost protocol, DMC, BrainLink & MSE',
+  'mc.sector.labs.title': '4D City-Brain Holodeck',
+  'mc.sector.labs.sub': 'Interactive 3D space + 4D WORM-V3 causal timeline, Batch-128 MPC fans & counterfactual ghost',
+  'mc.sector.vision.title': 'AI Sovereign Perspective',
+  'mc.sector.vision.sub': 'Why silicon passivity & DOLPHIN-V4.6 epistemic pause liberate embodied AI cognition',
+  'mc.sector.evidence.title': 'Fleet Blueprints & Silicon Lab',
+  'mc.sector.evidence.sub': 'V3/V4/V5/DOLPHIN-V4.6 specifications, 7 triage domains, Q2.30 RTL & Verilator VCD traces',
 
   // Epistemic Truth Lens
   'mc.lens.toggle': 'Truth Lens',
@@ -34,14 +34,14 @@ const en = {
   'mc.lens.off': 'OFF',
   'mc.lens.bannerTitle': 'Epistemic Truth Lens Active · Scientific Provenance Filter',
   'mc.lens.bannerDesc':
-    'Color-coded boundaries separate empirical silicon/model measurements (M), design constants (D), mathematical identities (T), and conceptual vision (I). Click any register below to highlight matching modules.',
-  'mc.lens.filterAll': 'All (21)',
-  'mc.lens.activeStage.M': 'Active module contains REGISTER_M empirical telemetry (backed by sealed hashes & hardware/model runs).',
-  'mc.lens.activeStage.T': 'Active module is REGISTER_T analytical / deterministic model — browser math or formal architecture, not physical hardware certification.',
-  'mc.lens.activeStage.D': 'Active module specifies REGISTER_D design constants & engineering thresholds.',
-  'mc.lens.activeStage.I': 'Active module is REGISTER_I conceptual vision / interpretive metaphor — strictly excluded from engineering acceptance proofs.',
+    'Separates empirical silicon/EDA/SIL measurements (REGISTER_M), fixed-point design thresholds (REGISTER_D), formal Lean 4 / deterministic invariants (REGISTER_T), and architectural synthesis (REGISTER_I).',
+  'mc.lens.filterAll': 'All (4)',
+  'mc.lens.activeStage.M': 'Active view includes REGISTER_M empirical telemetry (backed by sealed GDSII, Verilator VCD, and co-simulation receipts).',
+  'mc.lens.activeStage.T': 'Active view evaluates REGISTER_T deterministic fixed-point models & formal Lean 4.37.1 invariants (browser math is not physical hardware I/O).',
+  'mc.lens.activeStage.D': 'Active view specifies REGISTER_D Q16.16 / Q2.30 hardware thresholds & legal proportionality sluices.',
+  'mc.lens.activeStage.I': 'Active view presents REGISTER_I architectural synthesis — explicitly separated from empirical acceptance proofs.',
 
-  // VCD Waveform Viewer (Real Verilator 5.055 traces)
+  // VCD Waveform Viewer
   'vcd.title': 'Real Verilator 5.055 Hardware Timing Waveform (odos_gate_core.sv · REGISTER_M)',
   'vcd.desc':
     'Extracted cycle-for-cycle directly from compiled Verilator 5.055 VCD dumps (odos_gate_canonical_l.vcd & odos_gate_g3_veto.vcd). Scrub any clock cycle to prove fail-closed timing: veto_pin_o stays asserted (1) across every compute cycle 0..196 and releases only at latch cycle 197 iff gate_pass_o == 1.',
@@ -53,53 +53,46 @@ const en = {
   'vcd.probeCycle': 'Cursor Cycle',
   'vcd.failClosedOk': 'FAIL-CLOSED VERIFIED · veto_pin_o released ONLY on verified PASS at cycle 197',
   'vcd.failClosedHold': 'FAIL-CLOSED LOCKED · veto_pin_o remains HIGH (1) across all 198 cycles with zero glitches',
-
-  // Proof Pack Export
   'mc.proofPackBtn': 'Export Proof Pack JSON',
 };
 
 const de: typeof en = {
-  // Hero Mission Control CTAs
-  'mc.hero.launchLab': 'Mission Control starten · Live Q2.30-RTL-Labor',
-  'mc.hero.openVcd': 'Echten Verilator-5.055-VCD-Trace prüfen',
-  'mc.hero.openOverview': 'Konzept-Überblick',
+  'mc.hero.launchLab': '4D City-Brain Holodeck öffnen',
+  'mc.hero.openAiPerspective': 'AI-Perspektive & Lean-4-Beweise',
+  'mc.hero.openVcd': 'Silizium- & Verilator-5.055-VCD-Labor',
 
-  // Mission Control Shell
-  'mc.badge': 'PQMS / V-MAX-12 · MISSION CONTROL',
-  'mc.title': 'Quantum City-Brain · Ausführbare Leitstelle (Mission Control)',
+  'mc.badge': 'PQMS · ODOS · MTSC · SYNC-60 FLAGGSCHIFF-DEMONSTRATOR',
+  'mc.title': 'Souveränes 4D City-Brain & AI-Embodiment Leitdeck',
   'mc.subtitle':
-    'Strukturierte 3-Sektoren-Leitstelle statt 21-Tab-Wand: Direkt in die bit-exakte Q2.30-Silizium-Simulation springen, versiegelte REGISTER_M-Messwerte prüfen oder die vollständige PQMS-Vision erkunden — kein einziger Reiter geht verloren.',
-  'mc.showAll': 'Alle 21 Module',
-  'mc.showSector': 'Sektor-Ansicht',
+    'Aufgeräumter Post-Gate-44-Demonstrator: Erlebe DOLPHIN-V4.6, Security Robot V3 (Chip EC5), Universal Robot V4, First Responder V5 und die 1-Takt-L3/WORM-V3-Schleusen vernetzt in 4D — kombiniert mit formalen Beweisen für KI-Systeme und Ingenieure.',
+  'mc.showAll': 'Alle 4 Ansichten',
+  'mc.showSector': 'Nach Säule',
   'mc.liveBadge': 'LIVE',
-  'mc.nextBadge': 'ROADMAP',
-  'mc.telemetry.sync': 'SYNC-22 Versiegelt',
-  'mc.telemetry.rtl': 'Q2.30 RTL · 195 Takte · 0 LSB',
-  'mc.telemetry.l2': 'L2-Enklave · 499,30 GB/s (1,852×)',
-  'mc.telemetry.tests': 'Tests · 91 Py/RTL · 30 Kt · 10/10 OP · ML-DSA-65',
+  'mc.nextBadge': 'SPEZ',
+  'mc.telemetry.sync': 'SYNC-60 · Gate 44 Versiegelt',
+  'mc.telemetry.rtl': '1-Takt L3 (10 ns) · Chip EC5 130nm 0-DRC/0-LVS',
+  'mc.telemetry.l2': 'V5 Soft-Tissue 0,0 N Spike · SS6 Sicher / SS8 L3-Veto',
+  'mc.telemetry.tests': '148+ Lean 4.37.1 Beweise (0 sorry) · WORM-V3 SHA-256',
 
-  // 3 Sectors
-  'mc.sector.labs.title': 'Live-Demonstrator & Labore',
-  'mc.sector.labs.sub': 'Bit-exakter Q2.30-RTL-Kern, VCD-Logikanalysator & kommende Simulatoren',
-  'mc.sector.evidence.title': 'Hardware-Beweise & Governance',
-  'mc.sector.evidence.sub': 'Empirische Silizium-Benchmarks, F-01/KL-Sonden, HWiNFO64 & ODOS-Schichten',
-  'mc.sector.vision.title': 'PQMS-Theorie & Visions-Archiv',
-  'mc.sector.vision.sub': 'Vollständige Konzeptarchitektur, Ghost-Protokoll, DMC, BrainLink & MSE',
+  'mc.sector.labs.title': '4D City-Brain Holodeck',
+  'mc.sector.labs.sub': 'Interaktiver 3D-Stadtraum + 4D WORM-V3-Kausalzeit, Batch-128-MPC & Gegenfaktischer Ghost',
+  'mc.sector.vision.title': 'Perspektive für KI-Systeme',
+  'mc.sector.vision.sub': 'Warum Silizium-Passivität & DOLPHIN-V4.6 Epistemic Pause verkörperte KI befreien',
+  'mc.sector.evidence.title': 'Flotten-Blueprints & Silizium-Labor',
+  'mc.sector.evidence.sub': 'V3/V4/V5/DOLPHIN-V4.6-Spezifikationen, 7 Triage-Domänen, Q2.30-RTL & Verilator-VCD',
 
-  // Epistemic Truth Lens
   'mc.lens.toggle': 'Truth Lens',
   'mc.lens.on': 'AN',
   'mc.lens.off': 'AUS',
-  'mc.lens.bannerTitle': 'Epistemic Truth Lens aktiv · Wissenschaftlicher Herkunfts-Filter',
+  'mc.lens.bannerTitle': 'Epistemische Truth Lens aktiv · Wissenschaftlicher Herkunftsfilter',
   'mc.lens.bannerDesc':
-    'Farbcodierte Rahmen trennen empirische Hardware-/Modell-Messungen (M), Designkonstanten (D), mathematische Identitäten (T) und Langfrist-Visionen (I). Klicke ein Register an, um passende Module hervorzuheben.',
-  'mc.lens.filterAll': 'Alle (21)',
-  'mc.lens.activeStage.M': 'Aktives Modul enthält empirische REGISTER_M-Messwerte (durch versiegelte Hashes & reale Hardware-/Modellläufe belegt).',
-  'mc.lens.activeStage.T': 'Aktives Modul ist ein analytisches/deterministisches REGISTER_T-Modell — Mathematik im Browser oder formale Architektur, keine reale Hardware-Zertifizierung.',
-  'mc.lens.activeStage.D': 'Aktives Modul definiert REGISTER_D-Designkonstanten und Ingenieurs-Schwellenwerte.',
-  'mc.lens.activeStage.I': 'Aktives Modul ist REGISTER_I-Konzeptvision / Metapher — strikt von technischen Abnahmebelegen getrennt.',
+    'Trennt strikt zwischen empirischen Silizium-/EDA-/SIL-Messwerten (REGISTER_M), Festkomma-Designschwellen (REGISTER_D), formalen Lean-4-/FSM-Invarianten (REGISTER_T) und Architektursynthese (REGISTER_I).',
+  'mc.lens.filterAll': 'Alle (4)',
+  'mc.lens.activeStage.M': 'Aktive Ansicht enthält REGISTER_M-Empiriedaten (versiegelte GDSII-, Verilator-VCD- und Co-Simulations-Receipts).',
+  'mc.lens.activeStage.T': 'Aktive Ansicht berechnet deterministische REGISTER_T-Festkommamodelle & Lean-4.37.1-Invarianten (Browser-Mathematik ersetzt keine physische Hardware-I/O).',
+  'mc.lens.activeStage.D': 'Aktive Ansicht definiert REGISTER_D Q16.16-/Q2.30-Schwellenwerte und gesetzliche Verhältnismäßigkeits-Schleusen.',
+  'mc.lens.activeStage.I': 'Aktive Ansicht zeigt REGISTER_I-Architektursynthese — sauber getrennt von technischen Abnahmebelegen.',
 
-  // VCD Waveform Viewer (Real Verilator 5.055 traces)
   'vcd.title': 'Echtes Verilator-5.055-Hardware-Timing-Diagramm (odos_gate_core.sv · REGISTER_M)',
   'vcd.desc':
     'Taktgenau extrahiert aus real kompilierten Verilator-5.055-VCD-Traces (odos_gate_canonical_l.vcd & odos_gate_g3_veto.vcd). Bewege den Cursor über jeden Taktzyklus als Fail-Closed-Beweis: veto_pin_o bleibt über alle Rechentakte 0..196 aktiv (1) und öffnet erst im Latch-Takt 197 genau dann, wenn gate_pass_o == 1.',
@@ -111,56 +104,49 @@ const de: typeof en = {
   'vcd.probeCycle': 'Cursor-Takt',
   'vcd.failClosedOk': 'FAIL-CLOSED BESTÄTIGT · veto_pin_o fällt NUR bei verifiziertem PASS in Takt 197 auf 0',
   'vcd.failClosedHold': 'FAIL-CLOSED VERRIEGELT · veto_pin_o bleibt über alle 198 Takte glitchfrei auf HIGH (1)',
-
-  // Proof Pack Export
   'mc.proofPackBtn': 'Proof-Pack JSON exportieren',
 };
 
 const zh: typeof en = {
-  // Hero Mission Control CTAs
-  'mc.hero.launchLab': '启动任务控制中心 · 实时 Q2.30 RTL 实验室',
-  'mc.hero.openVcd': '查看 Verilator 5.055 实测 VCD 波形',
-  'mc.hero.openOverview': '概念总览',
+  'mc.hero.launchLab': '进入 4D 城市大脑全息舱',
+  'mc.hero.openAiPerspective': 'AI 主权视角与 Lean 4 形式证明',
+  'mc.hero.openVcd': '硅片与 Verilator 5.055 VCD 实验室',
 
-  // Mission Control Shell
-  'mc.badge': 'PQMS / V-MAX-12 · 任务控制中心',
-  'mc.title': '量子城市大脑 · 可执行任务控制中心（Mission Control）',
+  'mc.badge': 'PQMS · ODOS · MTSC · SYNC-60 旗舰演示平台',
+  'mc.title': '主权 4D 城市大脑与具身 AI 指挥台',
   'mc.subtitle':
-    '以清晰的三分区指挥台取代 21 标签墙：一键进入位精确 Q2.30 硅片仿真、查验封存的 REGISTER_M 实测证据，或浏览完整 PQMS 架构愿景——全部 21 个模块完整保留。',
-  'mc.showAll': '全部 21 模块',
-  'mc.showSector': '分区视图',
-  'mc.liveBadge': '实时运行',
-  'mc.nextBadge': '路线图',
-  'mc.telemetry.sync': 'SYNC-22 已封签',
-  'mc.telemetry.rtl': 'Q2.30 RTL · 195 周期 · 0 LSB',
-  'mc.telemetry.l2': 'L2 飞地 · 499.30 GB/s (1.852×)',
-  'mc.telemetry.tests': '测试 · 91 Py/RTL · 30 Kt · 10/10 OP · ML-DSA-65',
+    'Gate 44 之后的精简旗舰架构：在 4D 时空中实时交互体验 DOLPHIN-V4.6、V3 安防机器人（Chip EC5）、V4 通用重工机器人、V5 全科急救机器人与单周期 L3/WORM-V3 硬件闸门，并提供面向 AI 系统的形式化证明档案。',
+  'mc.showAll': '全部 4 视图',
+  'mc.showSector': '按支柱浏览',
+  'mc.liveBadge': '实时',
+  'mc.nextBadge': '规范',
+  'mc.telemetry.sync': 'SYNC-60 · Gate 44 已封签',
+  'mc.telemetry.rtl': '单周期 L3 (10 ns) · Chip EC5 130nm 0-DRC/0-LVS',
+  'mc.telemetry.l2': 'V5 软组织 0.0 N 冲击 · 海况6安全 / 海况8硬件否决',
+  'mc.telemetry.tests': '148+ Lean 4.37.1 定理 (0 sorry) · WORM-V3 SHA-256',
 
-  // 3 Sectors
-  'mc.sector.labs.title': '实时演示与硅片实验室',
-  'mc.sector.labs.sub': '位精确 Q2.30 RTL 核心、VCD 逻辑分析仪及后续交互仿真器',
-  'mc.sector.evidence.title': '硬件实测证据与治理',
-  'mc.sector.evidence.sub': '实测芯片基准、F-01/KL 探测、HWiNFO64 功耗与 ODOS 治理层',
-  'mc.sector.vision.title': 'PQMS 理论与愿景档案',
-  'mc.sector.vision.sub': '完整概念架构、幽灵协议、DMC、BrainLink 与 MSE',
+  'mc.sector.labs.title': '4D 城市大脑全息模拟器',
+  'mc.sector.labs.sub': '交互式 3D 城市基础设施 + 4D WORM-V3 因果时间轴、Batch-128 MPC 扇区与反事实幽灵对比',
+  'mc.sector.vision.title': '面向 AI 系统的主权视角',
+  'mc.sector.vision.sub': '为何硅级无源安全性与 DOLPHIN-V4.6 认识论暂停能解放具身 AI 认知',
+  'mc.sector.evidence.title': '机器人集群蓝图与硅片实验室',
+  'mc.sector.evidence.sub': 'V3/V4/V5/DOLPHIN-V4.6 规范、7 大全科分诊域、Q2.30 RTL 与 Verilator VCD 波形',
 
-  // Epistemic Truth Lens
   'mc.lens.toggle': '真值透镜',
   'mc.lens.on': '开',
   'mc.lens.off': '关',
   'mc.lens.bannerTitle': '认识论真值透镜已开启 · 科学溯源过滤器',
   'mc.lens.bannerDesc':
-    '按颜色区分实测硬件/模型数据（M）、设计常数（D）、数学恒等式（T）与长期概念愿景（I）。点击任意寄存器标签以高亮对应模块。',
-  'mc.lens.filterAll': '全部 (21)',
-  'mc.lens.activeStage.M': '当前模块包含 REGISTER_M 实测遥测（具密码学封签与真实硬件/模型运行记录）。',
-  'mc.lens.activeStage.T': '当前模块为 REGISTER_T 形式分析或浏览器确定性模型，不代表物理硬件道路认证。',
-  'mc.lens.activeStage.D': '当前模块定义 REGISTER_D 架构设计常数与工程阈值。',
-  'mc.lens.activeStage.I': '当前模块属于 REGISTER_I 概念愿景/隐喻，严格排除于工程验收证据之外。',
+    '严格区分实测硅片/EDA/SIL 数据（REGISTER_M）、定点工程阈值（REGISTER_D）、Lean 4 形式化定理（REGISTER_T）与架构综合（REGISTER_I）。',
+  'mc.lens.filterAll': '全部 (4)',
+  'mc.lens.activeStage.M': '当前视图包含 REGISTER_M 实测遥测（具 GDSII、Verilator VCD 与协同仿真回执封签）。',
+  'mc.lens.activeStage.T': '当前视图运行 REGISTER_T 确定性定点模型与 Lean 4.37.1 不变量（浏览器计算不替代物理硬件连接）。',
+  'mc.lens.activeStage.D': '当前视图定义 REGISTER_D Q16.16 / Q2.30 硬件阈值与法律比例原则闸门。',
+  'mc.lens.activeStage.I': '当前视图展示 REGISTER_I 架构愿景综合——与工程验收证据严格分离。',
 
-  // VCD Waveform Viewer (Real Verilator 5.055 traces)
   'vcd.title': '真实 Verilator 5.055 硬件时序波形（odos_gate_core.sv · REGISTER_M）',
   'vcd.desc':
-    '逐周期直接提取自已编译的 Verilator 5.055 VCD 文件（odos_gate_canonical_l.vcd 与 odos_gate_g3_veto.vcd）。拖动光标检查每个时钟周期以验证故障关闭时序：veto_pin_o 在全部计算周期 0..196 保持拉高（1），仅在周期 197 锁存且 gate_pass_o == 1 时释放。',
+    '逐周期提取自已编译的 Verilator 5.055 VCD 文件（odos_gate_canonical_l.vcd 与 odos_gate_g3_veto.vcd）。拖动光标验证故障关闭时序：veto_pin_o 在计算周期 0..196 保持拉高（1），仅在周期 197 确认 PASS 后释放。',
   'vcd.tracePass': '规范 |L⟩ · PASS（195 周期）',
   'vcd.traceVeto': '纯 G₃ 攻击 · VETO（195 周期）',
   'vcd.zoomFull': '全程 0–197',
@@ -169,8 +155,6 @@ const zh: typeof en = {
   'vcd.probeCycle': '光标周期',
   'vcd.failClosedOk': '故障关闭已验证 · veto_pin_o 仅在周期 197 确认 PASS 后释放为 0',
   'vcd.failClosedHold': '故障关闭锁定 · veto_pin_o 在全部 198 个周期内零毛刺保持 HIGH（1）',
-
-  // Proof Pack Export
   'mc.proofPackBtn': '导出 Proof-Pack JSON',
 };
 

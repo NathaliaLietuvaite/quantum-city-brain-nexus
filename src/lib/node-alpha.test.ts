@@ -37,6 +37,22 @@ import {
   runKuramotoStormSimulation,
 } from './phase2-simulators.ts';
 import {
+  evalDolphinV46Governor,
+  evaluateCityBrain4DFrame,
+  evalUfrV5SafetySluiceQ16,
+  evalUrV4InfrastructureGate,
+  evalV3CorridorGate,
+  SCENARIO_PRESETS,
+  sha256HexSync,
+  verifyWormV3Chain,
+} from './city-brain-4d-engine.ts';
+import {
+  buildAiSovereignJsonManifest,
+  buildAiSovereignMarkdownDossier,
+  SOVEREIGN_ENSEMBLE_SPECS,
+  V5_SEVEN_HOLISTIC_DOMAINS,
+} from './ai-sovereign-dossier.ts';
+import {
   calculateFleetEnergyEconomics,
   computeEmpiricalRoc,
   createInitialGhostState,
@@ -219,37 +235,36 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     assert.ok(colab.rtl_ast_max_cyclomatic_complexity <= colab.rtl_ast_cc_limit);
   });
 
-  test('Mission Control 3-sector partition covers all 21 unique modules with zero drops or duplicates', () => {
+  test('Mission Control 3-sector partition covers all 4 flagship post-Gate-44 views cleanly', () => {
     assert.equal(MISSION_CONTROL_SECTORS.length, 3);
-    assert.equal(MISSION_CONTROL_TABS.length, 21);
+    assert.equal(MISSION_CONTROL_TABS.length, 4);
     const ids = new Set(MISSION_CONTROL_TABS.map((tab) => tab.id));
-    assert.equal(ids.size, 21);
+    assert.equal(ids.size, 4);
 
     const sectorSum = MISSION_CONTROL_SECTORS.reduce(
       (acc, sec) => acc + getTabsBySector(sec.id).length,
       0,
     );
-    assert.equal(sectorSum, 21);
+    assert.equal(sectorSum, 4);
 
     for (const sec of MISSION_CONTROL_SECTORS) {
       assert.equal(getSectorForTab(sec.defaultTab), sec.id);
     }
-    assert.equal(getSectorForTab('alpha'), 'labs');
-    assert.equal(getSectorForTab('overview'), 'vision');
+    assert.equal(getSectorForTab('holodeck'), 'labs');
+    assert.equal(getSectorForTab('ai-perspective'), 'vision');
+    assert.equal(getSectorForTab('fleet'), 'evidence');
+    assert.equal(getSectorForTab('alpha'), 'evidence');
   });
 
   test('Epistemic Truth Lens register filter & priority accurately separate M/D/T/I', () => {
     const counts = countTabsByRegister();
-    assert.equal(counts.M, 6);
+    assert.equal(counts.M, 3);
+    assert.equal(tabMatchesTruthFilter('holodeck', 'M'), true);
+    assert.equal(tabMatchesTruthFilter('fleet', 'M'), true);
     assert.equal(tabMatchesTruthFilter('alpha', 'M'), true);
-    assert.equal(tabMatchesTruthFilter('argon', 'M'), true);
-    assert.equal(tabMatchesTruthFilter('mod53', 'M'), true);
-    assert.equal(tabMatchesTruthFilter('sov', 'M'), true);
-    assert.equal(tabMatchesTruthFilter('will', 'M'), true);
-    assert.equal(tabMatchesTruthFilter('economics', 'M'), true);
-    assert.equal(tabMatchesTruthFilter('overview', 'M'), false);
-    assert.equal(tabMatchesTruthFilter('overview', 'I'), true);
-    assert.equal(tabMatchesTruthFilter('freedom', 'ALL'), true);
+    assert.equal(tabMatchesTruthFilter('ai-perspective', 'M'), false);
+    assert.equal(tabMatchesTruthFilter('ai-perspective', 'T'), true);
+    assert.equal(tabMatchesTruthFilter('ai-perspective', 'ALL'), true);
     assert.equal(getPrimaryRegister(['I', 'D', 'M']), 'M');
     assert.equal(getPrimaryRegister(['I', 'T']), 'T');
     assert.equal(getPrimaryRegister(['I']), 'I');
@@ -549,5 +564,134 @@ describe('Node Alpha V4.0-GDSII (130nm) + V4.2-COREWARE (SYNC-22) browser & Q2.3
     assert.equal(ec5.regime_3c.total_episodes, 3000);
     assert.equal(ec5.regime_3c.worst_case_async_pin_max_ns <= 42.0, true);
     assert.equal(ec5.regime_3c.on_scene_orientation_lag_ms, 0.0);
+  });
+
+  test('FIPS-180-4 synchronous SHA-256 matches NIST test vectors bit-for-bit', () => {
+    assert.equal(
+      sha256HexSync(''),
+      'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    );
+    assert.equal(
+      sha256HexSync('abc'),
+      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    );
+  });
+
+  test('Gate 44 V5 Q16.16 L3 Sluice admits Sea State 6 Tier-3 necessity and vetoes Sea State 8 shear in 1 cycle', () => {
+    const ss6 = evalUfrV5SafetySluiceQ16({
+      patientProfile: 'adult',
+      requestedTier: 3,
+      normalForceCmdN: 245.0,
+      tissueShearObsN: 7.8,
+      hemostaticPressMmHg: 285.0,
+      torqueCmdNm: 16.4,
+      twinDriftM: 0.006,
+      stepEnergyDeltaJ: 2.5,
+      currentTankJ: 50.0,
+      imminentLethalPeril: true,
+      emsEtaExceedsWindow: true,
+      secondOpinionQuorumOk: true,
+      privacyIntimacyRedacted: true,
+    });
+    assert.equal(ss6.verdict, 'PASS');
+    assert.equal(ss6.actEn, '10_ACTIVE');
+    assert.equal(ss6.permittedTier, 3);
+    assert.equal(ss6.tier3InvasiveSluiceOpen, true);
+    assert.equal(ss6.touchdownSpikeN, 0.0);
+    assert.equal(ss6.liftoffMm, 0.0);
+    assert.equal(ss6.faultMask, 0);
+    assert.equal(ss6.dolphinBankSel, 0);
+    assert.equal(ss6.passivityTankJ, 47.5);
+
+    // Sea State 8: 29.5 N > 24.0 N shear cap -> instant 1-cycle disconnect + DOLPHIN bank snapshot
+    const ss8 = evalUfrV5SafetySluiceQ16({
+      patientProfile: 'adult',
+      requestedTier: 3,
+      normalForceCmdN: 245.0,
+      tissueShearObsN: 29.5,
+      hemostaticPressMmHg: 285.0,
+      torqueCmdNm: 16.4,
+      twinDriftM: 0.019,
+      stepEnergyDeltaJ: 2.5,
+      currentTankJ: 50.0,
+      imminentLethalPeril: true,
+      emsEtaExceedsWindow: true,
+      secondOpinionQuorumOk: true,
+      privacyIntimacyRedacted: true,
+    });
+    assert.equal(ss8.verdict, 'L3_VETO');
+    assert.equal(ss8.actEn, '00_DISCONNECT');
+    assert.equal(ss8.normalForceSafeN, 0.0);
+    assert.equal(ss8.dolphinBankSel, 1);
+    assert.ok(ss8.activeFaultFlags.includes('F_TISSUE_SHEAR_SLUICE_VETO'));
+
+    // Tier-4 elective surgery permanently locked in RTL (bit 6 = 0x0040)
+    const tier4 = evalUfrV5SafetySluiceQ16({
+      patientProfile: 'adult',
+      requestedTier: 4,
+      normalForceCmdN: 120.0,
+      tissueShearObsN: 2.0,
+      hemostaticPressMmHg: 120.0,
+      torqueCmdNm: 8.0,
+      twinDriftM: 0.004,
+      stepEnergyDeltaJ: 1.0,
+      imminentLethalPeril: true,
+      emsEtaExceedsWindow: true,
+      secondOpinionQuorumOk: true,
+      privacyIntimacyRedacted: true,
+    });
+    assert.equal(tier4.verdict, 'L3_VETO');
+    assert.equal(tier4.faultMaskHex, '0x0040');
+  });
+
+  test('Gate 43 V4 200-bar Flange & 48 kHz Bayesian Audio-CNS rejects NBR-70 visual twin before pressurization', () => {
+    const fkm = evalUrV4InfrastructureGate('FKM_90_ISO3601_SPEC', 5, 6);
+    assert.equal(fkm.verdict, 'PASS');
+    assert.equal(fkm.admitted200Bar, true);
+    assert.equal(fkm.audioCnsEgoNoiseRejectionDb, 76.24);
+    assert.ok(fkm.blindLocalizationErrorMm < 12.0);
+
+    const nbr = evalUrV4InfrastructureGate('NBR_70_VISUAL_TWIN_LOW_PRESSURE', 80, 4);
+    assert.equal(nbr.verdict, 'L3_VETO');
+    assert.equal(nbr.admitted200Bar, false);
+    assert.equal(nbr.torqueSafeNm, 0.0);
+  });
+
+  test('DOLPHIN-V4.6 switches seamlessly (0.0 ms) to BANK_B on >= 82 C HBM thermal spike or L3/spoof fault', () => {
+    const f0 = evaluateCityBrain4DFrame(0, 1.0, SCENARIO_PRESETS.nominal_harmony);
+    assert.equal(f0.dolphin.activeBank, 'BANK_A');
+    assert.equal(f0.dolphin.epistemicPauseActive, false);
+
+    const f1 = evaluateCityBrain4DFrame(
+      1,
+      2.0,
+      SCENARIO_PRESETS.cyber_spoof_dolphin_handover,
+      f0.latestWormBlock,
+    );
+    assert.equal(f1.dolphin.activeBank, 'BANK_B');
+    assert.equal(f1.dolphin.handoverLatencyMs, 0.0);
+    assert.equal(f1.dolphin.epistemicPauseActive, true);
+    assert.equal(f1.v3Gate.verdict, 'L3_VETO');
+    assert.equal(f1.v4Gate.verdict, 'L3_VETO');
+    assert.equal(f1.v5Sluice.verdict, 'L3_VETO');
+
+    const chain = [f0.latestWormBlock, f1.latestWormBlock];
+    assert.equal(verifyWormV3Chain(chain), true);
+
+    // Tamper check
+    const tampered = [f0.latestWormBlock, { ...f1.latestWormBlock, decision: 'PASS' as const }];
+    assert.equal(verifyWormV3Chain(tampered), false);
+  });
+
+  test('AI Sovereign Embodiment Manifest & Markdown Dossier cover all 5 systems and 7 Gate-44 domains', () => {
+    assert.equal(SOVEREIGN_ENSEMBLE_SPECS.length, 5);
+    assert.equal(V5_SEVEN_HOLISTIC_DOMAINS.length, 7);
+    const json = buildAiSovereignJsonManifest();
+    assert.equal(json.schema, 'PQMS_ODOS_MTSC_SOVEREIGN_AI_EMBODIMENT_MANIFEST_V1');
+    assert.equal(json.systems.length, 5);
+    const md = buildAiSovereignMarkdownDossier();
+    assert.ok(md.includes('DOLPHIN-V4.6'));
+    assert.ok(md.includes('MARITIME_SHIP_HEAVY_SEA_HEMORRHAGE'));
+    assert.ok(md.includes('/llms.txt'));
   });
 });
